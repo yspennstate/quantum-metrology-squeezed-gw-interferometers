@@ -1,0 +1,804 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={Exact Symplectic Bounds for Squeezed-Light Quantum Metrology, Filter-Cavity Dephasing, and Optical-Spring Interferometry},
+  pdfauthor={Yitzchak Shmalo}
+}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SQL}{\mathrm{SQL}}
+\newcommand{\QCRB}{\mathrm{QCRB}}
+\newcommand{\FIS}{\mathrm{FIS}}
+\newcommand{\FDS}{\mathrm{FDS}}
+\newcommand{\VR}{\mathrm{VR}}
+\newcommand{\SR}{\mathrm{SR}}
+\newcommand{\fc}{\mathrm{fc}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\loss}{\mathrm{loss}}
+\newcommand{\rt}{\mathrm{rt}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\Hopf}{\mathrm{Hopf}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\SNR}{\mathrm{SNR}}
+\newcommand{\ISCO}{\mathrm{ISCO}}
+\newcommand{\arm}{\mathrm{arm}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\sr}{\mathrm{sr}}
+\newcommand{\alignedtag}{\mathrm{al}}
+
+\title{Exact Symplectic Bounds for Squeezed-Light Quantum Metrology, Filter-Cavity Dephasing, and Optical-Spring Interferometry}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Frequency-dependent squeezed light has brought the quantum noise of a laser-interferometric gravitational-wave detector below the free-mass standard quantum limit (SQL) in part of the audio band. Building on Kimble--Levin--Matsko--Thorne--Vyatchanin input--output theory, Buonanno--Chen optical springs, and analytic filter-cavity loss models, we establish five unified theorems governing symplectic noise bounds, realistic optical decoherence, filter-cavity dephasing, detuned signal recycling, and inspiral reach. First, from the exact $\Sp(2,\R)$ transfer matrix we derive the squeezed-noise law, constant-angle SQL floor $\sqrt{1+\sinh^2 2r\sin^2 2\phi}-\sinh 2r\sin 2\phi$, frequency-dependent sub-SQL band, and variational-readout Cram\'er--Rao saturation. Second, we prove exact Gaussian phase-jitter turnover, injection-versus-readout loss non-commutativity, and the finite-loss variational readout saturating $\sqrt{V_{\mathrm{in}}\tilde{\Lambda}_{\mathrm{out}}}$. Third, we establish the three-term filter-cavity dephasing split, worse-sideband floor $1-\min(|r_+|^2,|r_-|^2)$, and matched overcoupled minimum-length law $L_f^{\min}$. Fourth and fifth, we prove Routh--Hurwitz optical-spring stability, dual-dip zero-squeezing SQL beating, and inspiral detection-volume gain bounds for aLIGO O4, Virgo O4, Einstein Telescope, and Cosmic Explorer.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Gravitational-wave interferometers monitor differential arm-length displacements below $10^{-19}\,\mathrm{m}$ \cite{Abbott16GW150914,Abbott17GW170817}, where quantum vacuum fluctuations entering the antisymmetric port set the primary sensitivity barrier across much of the audio band \cite{Caves81,BraginskyKhalili96,DanilishinKhalili12}. In Caves's seminal analysis \cite{Caves81}, shot noise and quantum radiation-pressure noise trade off inversely with circulating laser power, enforcing the free-mass standard quantum limit (SQL) for uncorrelated vacuum states. Within the two-photon quadrature formalism \cite{CavesSchumaker85,SchumakerCaves85}, quantum correlations between amplitude and phase quadratures---whether injected as squeezed vacuum \cite{JaekelReynaud90,PaceCollettWalls93,Kimble02} or generated dynamically inside a detuned signal-recycling (SR) cavity via the optical spring \cite{BuonannoChen01,BuonannoChen02,BuonannoChen03} (see also \cite{Harms03})---circumvent the free-mass SQL and approach the fundamental quantum Cram\'er--Rao bound \cite{BraunsteinCaves94,GiovannettiLloydMaccone04,TsangWisemanCaves11} (and see \cite{Paris09,GiovannettiLloydMaccone11,Miao17SQL}, reviewed in \cite{Danilishin19LRR}).
+
+Over the past decade, squeezed-light technology has progressed from tabletop demonstrations reaching $12.3$--$15\,\mathrm{dB}$ \cite{Mehmet11,Vahlbruch16,Schnabel17} and first observatory deployments at GEO600 and initial LIGO \cite{Grote13GEO,Aasi13LIGO,Lough21GEO} to frequency-independent squeezing during Advanced LIGO and Virgo O3 \cite{Tse19O3,Acernese19Virgo,Buikema20O3} (with commissioning analyses in \cite{Cahillane22}), direct observation of kilogram-scale radiation-pressure quantum correlations \cite{Yu20Nature,Whittle21,McCuller21Loss}, and broadband frequency-dependent squeezing (FDS) using $300\,\mathrm{m}$-class optical filter cavities in LIGO O4 and Virgo \cite{Oelker16,McCuller20FDS,Ganapathy23O4} (see also \cite{Zhao20FDS,Acernese23VirgoFDS,Jia24Science}). In parallel, loss-limited metrology theorems \cite{Escher11,Demkowicz12,Miao19Loss}, optical-spring experiments \cite{Corbitt06,Corbitt07}, speed-meter and EPR-entangled architectures \cite{BraginskyGorodetskyKhalili00,Ma17EPR}, analytic and numerical filter-cavity decoherence models \cite{Khalili10,Evans13FC,Kwee14FC} (and phase-noise budgets \cite{Oelker14}), and third-generation observatory designs for Einstein Telescope and Cosmic Explorer \cite{Punturo10ET,Hild11ETD,Srivastava22CE} (updated in \cite{Branchesi23ET}) have mapped how optical dissipation limits astrophysical inspiral reach \cite{FinnChernoff93,CutlerFlanagan94,Chen21Horizon}.
+
+Building on this literature---where the Kimble input--output relations and lossy variational-readout scaling \cite{Kimble02}, detuned SR optical springs \cite{BuonannoChen01,BuonannoChen02}, analytic filter-cavity loss and differential-sideband dephasing models \cite{Evans13FC,Kwee14FC,McCuller21Loss}, and loss bounds on linear waveform estimation \cite{Miao19Loss} are established---we present five self-contained analytical theorems making explicit the sharp closed-form constants, minimax optima, and inequalities established here:
+\begin{enumerate}
+\item From the $\Sp(2,\R)$ tuned-interferometer transfer matrix of Kimble et al.\ \cite{Kimble02}, we present a unified strain noise law across arbitrary squeezing $(r,\phi)$ and homodyne readout angle $\zeta$, derive the explicit constant-angle SQL-beating floor $\sqrt{1+\sinh^2 2r\sin^2 2\phi} - \sinh 2r\sin 2\phi$ (proving pure phase squeezing $\phi=0$ never beats the SQL), determine the exact FDS sub-SQL band $\mathcal{K}\in(e^{2r}-\sqrt{e^{4r}-1},\,e^{2r}+\sqrt{e^{4r}-1})$, and connect variational readout directly to QCRB saturation (\Cref{thm:symplectic}).
+\item Incorporating Gaussian phase jitter $\sigma_\phi$, injection loss $\Lambda_{\mathrm{in}}$, and readout loss $\Lambda_{\mathrm{out}}$, we prove the exact squeezing turnover $e^{4r_*} = \coth(\sigma_\phi^2)$ with irreducible floor $V_{\min}(\Lambda_{\tot},\sigma_\phi)$, establish exact injection-versus-readout loss non-commutativity, and recover in closed form for arbitrary finite $(\Lambda_{\mathrm{in}},\Lambda_{\mathrm{out}},\sigma_\phi)$ the loss-regularized variational-readout homodyne angle $\cot\zeta_*(\Omega) = \frac{V_{\mathrm{in}}}{V_{\mathrm{in}}+\tilde{\Lambda}_{\mathrm{out}}}\mathcal{K}(\Omega)$ and squeezed-variational floor $\sqrt{V_{\mathrm{in}}\tilde{\Lambda}_{\mathrm{out}}}$ extending the small-loss variational analysis of Kimble et al.\ \cite{Kimble02} (\Cref{thm:loss_jitter}).
+\item For a single optical filter cavity, we verify exact lossless $\Omega^{-2}$ matching at $\Delta_f=-\gamma_f=-\Omega_0/\sqrt{2}$, derive by three-term AM--GM the exact peak finite-arm-bandwidth rotation mismatch $\arctan\bigl(\rho^2/[1+3\cdot 2^{-2/3}\rho^{4/3}]\bigr)$, write out explicitly the three-term differential-sideband dephasing split $V_{\fc}^{\alignedtag}=(1-\bar{R})+\rho_+\rho_- e^{-2r}+\frac{1}{2}(\rho_+-\rho_-)^2\cosh 2r$ (making explicit the sideband-asymmetry dephasing mechanism studied analytically in \cite{Kwee14FC,McCuller21Loss}), prove its exact worse-sideband optimum $\min_{r\ge 0}V_{\fc}^{\alignedtag}(\Omega) = 1 - \min(\rho_+^2,\rho_-^2)$, and obtain the closed-form overcoupled minimum cavity length law $L_f^{\min}$ at lossless-matched $(\gamma_f, \Delta_f)$ (\Cref{thm:filter_cavity}).
+\item Solving the coupled Heisenberg--Langevin equations of a detuned SR interferometer, we prove identical cancellation of the optical denominator $D_c(\Omega)$ in $\mathbf{M}_{\sr}(\Omega)$ and exact symplectic unitarity, derive the exact Routh--Hurwitz viscous stabilization ceiling $\Theta_{\crit}$ and Hopf frequency $\Omega_{\Hopf}$, and prove closed-form zero-squeezing ($r=0$) sub-SQL identities at the radiation-pressure cancellation frequency $\Omega_1=\sqrt{\theta_{\sr}/\delta_{\sr}}$ and at both coupled resonances $\Omega_\pm$, together with their exact product identity (\Cref{thm:optical_spring}).
+\item We prove exact two-sided inspiral SNR-gain and detection-volume-gain bounds (where detection-volume gain denotes the cubed orientation-averaged inspiral range ratio) in the presence of non-quantum thermal and seismic noise floors, and evaluate them across calibrated models of aLIGO O4, aLIGO A+, Advanced Virgo O4, the Einstein Telescope xylophone, and Cosmic Explorer (\Cref{thm:astrophysical}).
+\end{enumerate}
+
+The five theorems are proved in \Cref{sec:symplectic,sec:loss,sec:filter,sec:spring,sec:astro}, verified to $68$--$81$ decimal digits via \texttt{python-flint} ARB ball arithmetic alongside independent double-precision optimization and quadrature across twelve vector figures (\Cref{sec:numerics}), and followed by four open problems (\Cref{sec:open}).
+
+\subsection{Two-photon interferometer conventions}\label{sec:setup}
+
+We consider a Michelson laser interferometer of arm length \leavevmode\phantomsection\label{nt:Larm}$L > 0$ with four identical suspended test masses of individual mass \leavevmode\phantomsection\label{nt:mass}$m > 0$ (differential-mode reduced mass \leavevmode\phantomsection\label{nt:mred}$\mu_{\red} := m/4$), circulating carrier power \leavevmode\phantomsection\label{nt:Parm}$P_{\arm} > 0$ in each Fabry--P\'erot arm at angular optical frequency \leavevmode\phantomsection\label{nt:om0}$\omega_0 = 2\pi c/\lambda_0$ (wavelength \leavevmode\phantomsection\label{nt:lam0}$\lambda_0$), and effective coupled-cavity half-bandwidth \leavevmode\phantomsection\label{nt:gam}$\gamma > 0$ (cavity pole frequency $f_p := \gamma/(2\pi)$) in the single-mode audio-band limit $\Omega, \gamma \ll c/(2L)$ \cite{Kimble02,BuonannoChen03}. At audio sideband angular frequency \leavevmode\phantomsection\label{nt:Om}$\Omega = 2\pi f > 0$ (using $e^{-i\Omega t}$ Fourier convention), the Caves--Schumaker two-photon quadrature vector \leavevmode\phantomsection\label{nt:avec}$\mathbf{a}(\Omega) = (a_1(\Omega), a_2(\Omega))^\top$ is related to upper and lower sideband operators \leavevmode\phantomsection\label{nt:ap}$a_+ := a(\omega_0+\Omega)$ and \leavevmode\phantomsection\label{nt:am}$a_-^\dagger := a^\dagger(\omega_0-\Omega)$ by the unitary matrix
+\begin{equation}\label{eq:U_twophoton}
+\mathbf{a}(\Omega) = \mathbf{U}\begin{pmatrix} a_+ \\ a_-^\dagger \end{pmatrix}, \qquad
+\mathbf{U} := \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -i & i \end{pmatrix}, \qquad
+\mathbf{J} := \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+\end{equation}
+normalized so that vacuum satisfies single-sided symmetrized spectral covariance $\mathbf{V}_{\mathrm{vac}} = \mathbf{I}_2$ \cite{CavesSchumaker85,Kimble02}. The free-mass single-sided strain SQL spectral density is
+\begin{equation}\label{eq:Sh_SQL}
+S_h^{\SQL}(\Omega) := \frac{2\hbar}{\mu_{\red} L^2 \Omega^2} = \frac{8\hbar}{m L^2 \Omega^2}, \qquad
+h_{\SQL}(\Omega) := \sqrt{S_h^{\SQL}(\Omega)}.
+\end{equation}
+Define the optomechanical coupling parameter \leavevmode\phantomsection\label{nt:Theta}$\Theta := \frac{16\omega_0 P_{\arm}}{m L c}$ (with units $\mathrm{s}^{-3}$), the low-frequency SQL angular scale \leavevmode\phantomsection\label{nt:Omzero}$\Omega_0 := \sqrt{\Theta/\gamma}$, and the dimensionless Kimble optomechanical coupling factor \cite{Kimble02,BuonannoChen03}
+\begin{equation}\label{eq:Kimble_K}
+\mathcal{K}(\Omega) := \frac{\Theta\gamma}{\Omega^2(\Omega^2+\gamma^2)} = \frac{\Omega_0^2\gamma^2}{\Omega^2(\Omega^2+\gamma^2)} > 0.
+\end{equation}
+The exact SQL crossing frequency \leavevmode\phantomsection\label{nt:OmSQL}$\Omega_{\SQL} = 2\pi f_{\SQL}$ is the unique positive root of $\mathcal{K}(\Omega_{\SQL}) = 1$.
+
+\section{Symplectic Input--Output Algebra and QCRB Saturation}\label{sec:symplectic}
+
+For a tuned Fabry--P\'erot Michelson or broadband resonant-sideband-extraction (RSE) interferometer, the dark-port output quadrature vector \leavevmode\phantomsection\label{nt:bvec}$\mathbf{b}(\Omega)$ obeys the exact linear input--output relation \cite{Kimble02,BuonannoChen03}
+\begin{equation}\label{eq:io_tuned}
+\mathbf{b}(\Omega) = e^{2i\beta(\Omega)}\mathbf{M}(\Omega)\mathbf{a}(\Omega) + e^{i\beta(\Omega)}\sqrt{2\mathcal{K}(\Omega)}\begin{pmatrix} 0 \\ 1 \end{pmatrix}\frac{h(\Omega)}{h_{\SQL}(\Omega)}, \qquad
+\mathbf{M}(\Omega) := \begin{pmatrix} 1 & 0 \\ -\mathcal{K}(\Omega) & 1 \end{pmatrix},
+\end{equation}
+where \leavevmode\phantomsection\label{nt:beta}$\beta(\Omega) := \arctan(\Omega/\gamma)$ is the cavity phase shift and \leavevmode\phantomsection\label{nt:hstrain}$h(\Omega)$ is the gravitational-wave strain signal. An arbitrary pure squeezed-vacuum input state with squeeze factor \leavevmode\phantomsection\label{nt:rsq}$r \ge 0$ (squeezing level $20 r/\ln 10\,\mathrm{dB}$) and frequency-dependent squeeze angle \leavevmode\phantomsection\label{nt:phisq}$\phi(\Omega) \in \R$ carries spectral covariance
+\begin{equation}\label{eq:Vin_pure}
+\mathbf{V}_{\mathrm{in}}(r,\phi) := \mathbf{R}(\phi)\begin{pmatrix} e^{2r} & 0 \\ 0 & e^{-2r} \end{pmatrix}\mathbf{R}(\phi)^\top, \qquad
+\mathbf{R}(\phi) := \begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix},
+\end{equation}
+so that $\phi = 0$ corresponds to pure phase-quadrature squeezing along $a_2$. Balanced homodyne detection along quadrature vector $\mathbf{v}_\zeta := (\cos\zeta,\sin\zeta)^\top$ with homodyne angle \leavevmode\phantomsection\label{nt:zeta}$\zeta \in (0,\pi)$ measures \leavevmode\phantomsection\label{nt:bzeta}$b_\zeta(\Omega) = \mathbf{v}_\zeta^\top\mathbf{b}(\Omega)$ with single-sided strain noise spectral density \leavevmode\phantomsection\label{nt:Sh}$S_h(\Omega; r, \phi, \zeta)$.
+
+\begin{theorem}[Symplectic noise law, constant-angle floor, FDS band, and QCRB saturation]\label{thm:symplectic}
+For the tuned interferometer~\eqref{eq:io_tuned} driven by the pure squeezed input~\eqref{eq:Vin_pure}:
+\begin{enumerate}
+\item \emph{(Symplectic preservation and unified strain noise law)} For every $\Omega > 0$, $\mathbf{M}(\Omega) \in \Sp(2,\R)$ ($\mathbf{M}\mathbf{J}\mathbf{M}^\top = \mathbf{J}$). For every $r \ge 0$, $\phi \in \R$, and $\zeta \in (0,\pi)$, the exact strain noise spectral density satisfies
+\begin{equation}\label{eq:Sh_universal}
+\frac{S_h(\Omega; r, \phi, \zeta)}{S_h^{\SQL}(\Omega)} = \frac{1 + \bigl(\mathcal{K}(\Omega) - \cot\zeta\bigr)^2}{2\mathcal{K}(\Omega)}\Bigl[\cosh 2r - \sinh 2r\cos\bigl(2(\phi - \phi_{\opt})\bigr)\Bigr],
+\end{equation}
+where the optimal quadrature squeeze angle \leavevmode\phantomsection\label{nt:phiopt}$\phi_{\opt}(\Omega;\zeta) := \arctan\bigl(\mathcal{K}(\Omega) - \cot\zeta\bigr)$.
+\item \emph{(Exact constant-angle FIS minimum and phase-squeezing no-go)} At fixed phase readout $\zeta = \pi/2$ and any constant squeeze angle $\phi \in [0, \pi/2]$, the frequency-independent squeezed (FIS) noise ratio achieves its unique global minimum over $\mathcal{K} > 0$ at \leavevmode\phantomsection\label{nt:Kstar}$\mathcal{K}_* = \sqrt{\frac{\cosh 2r - \sinh 2r\cos 2\phi}{\cosh 2r + \sinh 2r\cos 2\phi}}$ with exact value
+\begin{equation}\label{eq:fis_exact_min}
+\min_{\Omega > 0}\,\frac{S_h^{\FIS}(\Omega; r, \phi)}{S_h^{\SQL}(\Omega)} = \sqrt{1 + \sinh^2 2r\,\sin^2 2\phi} - \sinh 2r\,\sin 2\phi.
+\end{equation}
+In particular, pure phase squeezing ($\phi = 0$) satisfies $S_h^{\FIS}(\Omega; r, 0) \ge S_h^{\SQL}(\Omega)$ for every $\Omega > 0$ and every $r \ge 0$ (never surpassing the SQL), whereas $\phi = \pi/4$ attains $e^{-2r}$ uniquely at $\mathcal{K} = 1$.
+\item \emph{(Exact FDS sub-SQL band and variational-readout QCRB saturation)} Setting optimal frequency-dependent squeezing $\phi(\Omega) = \arctan\mathcal{K}(\Omega)$ at $\zeta = \pi/2$ yields $S_h^{\FDS}(\Omega)/S_h^{\SQL}(\Omega) = \frac{1+\mathcal{K}^2}{2\mathcal{K}}e^{-2r}$, which beats the free-mass SQL if and only if
+\begin{equation}\label{eq:fds_band}
+\mathcal{K}_-(r) < \mathcal{K}(\Omega) < \mathcal{K}_+(r), \qquad
+\mathcal{K}_\pm(r) := e^{2r} \pm \sqrt{e^{4r} - 1}, \qquad \mathcal{K}_-\mathcal{K}_+ = 1.
+\end{equation}
+Furthermore, choosing frequency-dependent variational readout $\cot\zeta(\Omega) = \mathcal{K}(\Omega)$ with $\phi(\Omega) = 0$ eliminates radiation-pressure backaction identically and saturates the linear-measurement quantum Cram\'er--Rao bound \cite{TsangWisemanCaves11,Miao17SQL} at every frequency:
+\begin{equation}\label{eq:qcrb_sat}
+S_h^{\VR}(\Omega) = \frac{S_h^{\SQL}(\Omega)}{2\mathcal{K}(\Omega)}\,e^{-2r} = \frac{\hbar^2}{S_{\mathcal{F}\mathcal{F}}(\Omega)} =: S_h^{\QCRB}(\Omega),
+\end{equation}
+where \leavevmode\phantomsection\label{nt:SFF}$S_{\mathcal{F}\mathcal{F}}(\Omega) = \frac{2\hbar^2\mathcal{K}(\Omega)e^{2r}}{S_h^{\SQL}(\Omega)}$ is the spectral density of the intracavity differential radiation-pressure force times the arm length (the generator conjugate to strain $h$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Direct computation gives $\det\mathbf{M}(\Omega) = 1$, which is equivalent to $\mathbf{M}\mathbf{J}\mathbf{M}^\top = \mathbf{J}$ in two dimensions. Up to the unimodular scalar phase $e^{2i\beta(\Omega)}$, the homodyne noise spectral density is $\mathbf{u}^\top \mathbf{V}_{\mathrm{in}} \mathbf{u}$ where \leavevmode\phantomsection\label{nt:uvec}$\mathbf{u} = \mathbf{M}^\top\mathbf{v}_\zeta = (\cos\zeta - \mathcal{K}\sin\zeta,\, \sin\zeta)^\top$, while the squared strain transfer amplitude is $2\mathcal{K}\sin^2\zeta / S_h^{\SQL}(\Omega)$. Writing $\mathbf{u} = \sin\zeta\sqrt{1 + (\mathcal{K}-\cot\zeta)^2}\,(-\sin\phi_{\opt},\, \cos\phi_{\opt})^\top$ with $\tan\phi_{\opt} = \mathcal{K}-\cot\zeta$, we compute $\mathbf{R}(\phi)^\top(-\sin\phi_{\opt},\,\cos\phi_{\opt})^\top = \bigl(\sin(\phi-\phi_{\opt}),\, \cos(\phi-\phi_{\opt})\bigr)^\top$. Hence
+\[
+\mathbf{u}^\top \mathbf{V}_{\mathrm{in}} \mathbf{u} = \sin^2\zeta\bigl[1+(\mathcal{K}-\cot\zeta)^2\bigr]\Bigl(e^{2r}\sin^2(\phi-\phi_{\opt}) + e^{-2r}\cos^2(\phi-\phi_{\opt})\Bigr).
+\]
+Applying $\sin^2\theta = \frac{1-\cos 2\theta}{2}$, $\cos^2\theta = \frac{1+\cos 2\theta}{2}$, and dividing by $2\mathcal{K}\sin^2\zeta$ yields~\eqref{eq:Sh_universal}.
+
+(2)~At $\zeta = \pi/2$, $\cos(2\phi_{\opt}) = \frac{1-\mathcal{K}^2}{1+\mathcal{K}^2}$ and $\sin(2\phi_{\opt}) = \frac{2\mathcal{K}}{1+\mathcal{K}^2}$. Expanding $\cos(2\phi - 2\phi_{\opt}) = \cos 2\phi\cos 2\phi_{\opt} + \sin 2\phi\sin 2\phi_{\opt}$ inside~\eqref{eq:Sh_universal} gives
+\[
+\frac{S_h^{\FIS}(\Omega; r, \phi)}{S_h^{\SQL}(\Omega)} = A_0\mathcal{K} + \frac{B_0}{\mathcal{K}} - C_0,
+\]
+with \leavevmode\phantomsection\label{nt:ABC0}$A_0 = \frac{1}{2}(\cosh 2r + \sinh 2r\cos 2\phi) > 0$, $B_0 = \frac{1}{2}(\cosh 2r - \sinh 2r\cos 2\phi) > 0$, and $C_0 = \sinh 2r\sin 2\phi$. By AM--GM, $A_0\mathcal{K} + B_0/\mathcal{K} \ge 2\sqrt{A_0 B_0}$ with unique equality at $\mathcal{K}_* = \sqrt{B_0/A_0}$. Using $4 A_0 B_0 = \cosh^2 2r - \sinh^2 2r\cos^2 2\phi = 1 + \sinh^2 2r\sin^2 2\phi$ yields~\eqref{eq:fis_exact_min}. Setting $\phi = 0$ gives $1$ for all $r\ge 0$, while $\phi = \pi/4$ gives $\cosh 2r - \sinh 2r = e^{-2r}$ at $\mathcal{K}_* = 1$.
+
+(3)~Setting $\phi = \phi_{\opt}$ at $\zeta = \pi/2$ reduces~\eqref{eq:Sh_universal} to $\frac{1+\mathcal{K}^2}{2\mathcal{K}}e^{-2r} < 1 \iff \mathcal{K}^2 - 2e^{2r}\mathcal{K} + 1 < 0$, whose exact roots are $\mathcal{K}_\pm(r) = e^{2r}\pm\sqrt{e^{4r}-1}$ with $\mathcal{K}_-\mathcal{K}_+ = 1$. Setting $\cot\zeta = \mathcal{K}$ gives $\phi_{\opt} = 0$, reducing~\eqref{eq:Sh_universal} to $\frac{1}{2\mathcal{K}}e^{-2r}$. Because the GW strain couples linearly to the intracavity differential radiation-pressure force times the arm length (given explicitly in the single-mode intracavity equations of~\Cref{sec:spring} at $\delta_{\sr} = 0$, $\gamma_{\sr} = \gamma$ by $\mathcal{F} = L\hbar G_0 c_1$ with $c_1(\Omega) = \frac{\sqrt{2\gamma}}{\gamma - i\Omega}a_1(\Omega)$ and $\hbar G_0^2/\mu_{\red} = \Theta/2$), its unsqueezed spectral density is $S_{\mathcal{F}\mathcal{F}}^{(0)}(\Omega) = \frac{2\gamma L^2\hbar^2 G_0^2}{\gamma^2+\Omega^2} = \frac{\hbar \mu_{\red} L^2 \Theta\gamma}{\gamma^2+\Omega^2} = \frac{2\hbar^2\mathcal{K}(\Omega)}{S_h^{\SQL}(\Omega)}$, which for phase-squeezed input ($\phi = 0$, amplitude-quadrature variance $e^{2r}$) amplifies to $S_{\mathcal{F}\mathcal{F}}(\Omega) = \frac{2\hbar^2\mathcal{K}(\Omega)e^{2r}}{S_h^{\SQL}(\Omega)}$; thus the linear-waveform QCRB $S_h^{\QCRB}(\Omega) = \hbar^2/S_{\mathcal{F}\mathcal{F}}(\Omega)$ \cite{TsangWisemanCaves11,Miao17SQL} coincides identically with~\eqref{eq:qcrb_sat}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_symplectic_sql_fis_fds_vr.pdf}
+\caption{Exact symplectic quantum noise regimes and constant-angle floor (\Cref{thm:symplectic}). (a)~Normalized noise $S_h/S_h^{\SQL}$ versus $\mathcal{K}(\Omega)$ at $10\,\mathrm{dB}$ squeezing comparing unsqueezed vacuum, FIS ($\phi=0$ and $\phi=\pi/4$), optimal FDS, and variational readout / QCRB. (b)~Exact constant-angle floor~\eqref{eq:fis_exact_min} across $\phi\in[0,\pi/2]$ for $3$--$15\,\mathrm{dB}$ squeezing.}
+\label{fig:symp_regimes}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_fds_bandwidth_qcrb_map.pdf}
+\caption{Tuned RSE frequency-domain sensitivity and exact FDS sub-SQL band (\Cref{thm:symplectic}). (a)~Strain ASD $\sqrt{S_h(f)}$ for $750\,\mathrm{kW}$ arm power ($f_p=450\,\mathrm{Hz}$, $f_{\SQL}=62.4\,\mathrm{Hz}$) showing the SQL envelope, unsqueezed noise, FIS $\phi=0$, lossless FDS, and QCRB at $10\,\mathrm{dB}$. (b)~Exact sub-SQL frequency band $[f_-(\mathcal{K}_+), f_+(\mathcal{K}_-)]$ from~\eqref{eq:fds_band} versus squeezing level.}
+\label{fig:fds_band}
+\end{figure}
+
+\section{Optical Loss Asymmetry, Phase Jitter, and Loss-Regularized Readout}\label{sec:loss}
+
+Realistic interferometers suffer three distinct quantum-decoherence channels \cite{Oelker14,Miao19Loss,McCuller21Loss}: pre-interferometer injection loss \leavevmode\phantomsection\label{nt:Lamin}$\Lambda_{\mathrm{in}} \in [0, 1)$, post-interferometer readout and photodetection loss \leavevmode\phantomsection\label{nt:Lamout}$\Lambda_{\mathrm{out}} \in [0, 1)$ (total optical loss \leavevmode\phantomsection\label{nt:Lamtot}$\Lambda_{\tot} := 1 - (1-\Lambda_{\mathrm{in}})(1-\Lambda_{\mathrm{out}})$ and effective readout-loss ratio \leavevmode\phantomsection\label{nt:Lamtilde}$\tilde{\Lambda}_{\mathrm{out}} := \frac{\Lambda_{\mathrm{out}}}{1-\Lambda_{\mathrm{out}}}$), and zero-mean Gaussian squeezing-angle phase jitter \leavevmode\phantomsection\label{nt:dphi}$\delta\phi \sim \mathcal{N}(0, \sigma_\phi^2)$ with RMS jitter \leavevmode\phantomsection\label{nt:sigphi}$\sigma_\phi \ge 0$. Modeling injection and readout losses by independent vacuum beam splitters transforms the input covariance to \leavevmode\phantomsection\label{nt:Vinloss}$\mathbf{V}_{\mathrm{in}}^{\loss} = \Lambda_{\mathrm{in}}\mathbf{I}_2 + (1-\Lambda_{\mathrm{in}})\E_{\delta\phi}[\mathbf{V}_{\mathrm{in}}(r, \phi + \delta\phi)]$ and mixes uncorrelated vacuum $\Lambda_{\mathrm{out}}\mathbf{I}_2$ into the output field \leavevmode\phantomsection\label{nt:bdet}$\mathbf{b}_{\mathrm{det}} = \sqrt{1-\Lambda_{\mathrm{out}}}\,\mathbf{b} + \sqrt{\Lambda_{\mathrm{out}}}\,\mathbf{n}_{\mathrm{out}}$.
+
+\begin{theorem}[Phase-jitter squeezing turnover, loss non-commutativity, and loss-regularized VR floor]\label{thm:loss_jitter}
+In the presence of injection loss $\Lambda_{\mathrm{in}} \in [0,1)$, readout loss $\Lambda_{\mathrm{out}} \in [0,1)$, and Gaussian squeezing-angle jitter $\delta\phi \sim \mathcal{N}(0,\sigma_\phi^2)$:
+\begin{enumerate}
+\item \emph{(Exact phase-jitter turnover and irreducible squeezing floor)} Averaging~\eqref{eq:Vin_pure} over $\delta\phi \sim \mathcal{N}(0,\sigma_\phi^2)$ damps the coherent squeezing term by $\E[\cos(2\phi+2\delta\phi)] = e^{-2\sigma_\phi^2}\cos 2\phi$. For an aligned squeezed quadrature with total loss $\Lambda_{\tot}$ and $\sigma_\phi > 0$, the effective squeezed variance \leavevmode\phantomsection\label{nt:Veff}$V_{\mathrm{eff}}(r;\Lambda_{\tot},\sigma_\phi) := \Lambda_{\tot} + (1-\Lambda_{\tot})(\cosh 2r - e^{-2\sigma_\phi^2}\sinh 2r)$ is strictly convex in $r$ and achieves its unique global minimum at finite optimal squeezing \leavevmode\phantomsection\label{nt:rstar}$r_*(\sigma_\phi)$:
+\begin{equation}\label{eq:jitter_opt}
+e^{4r_*(\sigma_\phi)} = \coth(\sigma_\phi^2) = \frac{1 + e^{-2\sigma_\phi^2}}{1 - e^{-2\sigma_\phi^2}}, \qquad
+V_{\min}(\Lambda_{\tot}, \sigma_\phi) = \Lambda_{\tot} + (1 - \Lambda_{\tot})\sqrt{1 - e^{-4\sigma_\phi^2}}.
+\end{equation}
+Injecting squeezing $r > r_*(\sigma_\phi)$ strictly degrades sensitivity by coupling anti-squeezed noise into the measured quadrature.
+\item \emph{(Exact injection-versus-readout loss non-commutativity)} Writing the phase-averaged pre-interferometer squeezed variance \leavevmode\phantomsection\label{nt:Vin}$V_{\mathrm{in}} := \Lambda_{\mathrm{in}} + (1-\Lambda_{\mathrm{in}})(\cosh 2r - e^{-2\sigma_\phi^2}\sinh 2r) > 0$ (which satisfies $V_{\mathrm{in}} \le 1$ if and only if $r \le 2r_*(\sigma_\phi)$, since $\cosh 2r - e^{-2\sigma_\phi^2}\sinh 2r \le 1 \iff e^{2r} \le \coth(\sigma_\phi^2) = e^{4r_*}$) for aligned FDS ($\phi(\Omega) = \phi_{\opt}(\Omega;\zeta)$), the exact strain noise spectral density for arbitrary homodyne angle $\zeta \in (0,\pi)$ is
+\begin{equation}\label{eq:lossy_Sh_general}
+\frac{S_h(\Omega)}{S_h^{\SQL}(\Omega)} = \frac{1}{2\mathcal{K}(\Omega)}\Bigl[V_{\mathrm{in}}\bigl(1 + (\mathcal{K}(\Omega) - \cot\zeta)^2\bigr) + \tilde{\Lambda}_{\mathrm{out}}(1 + \cot^2\zeta)\Bigr].
+\end{equation}
+In particular, at fixed phase readout $\zeta = \pi/2$, readout loss enters strictly in the shot-noise term $\tilde{\Lambda}_{\mathrm{out}}/(2\mathcal{K})$ whereas injection loss multiplies both shot and radiation-pressure noise as $\frac{1+\mathcal{K}^2}{2\mathcal{K}}V_{\mathrm{in}}$, yielding the exact FDS SQL floor
+\begin{equation}\label{eq:fds_loss_floor}
+\min_{\mathcal{K} > 0}\,\frac{S_h^{\FDS}(\Omega; \pi/2)}{S_h^{\SQL}(\Omega)} = \sqrt{V_{\mathrm{in}}\bigl(V_{\mathrm{in}} + \tilde{\Lambda}_{\mathrm{out}}\bigr)}, \qquad \text{attained at } \mathcal{K}_*^{\FDS} = \sqrt{1 + \frac{\tilde{\Lambda}_{\mathrm{out}}}{V_{\mathrm{in}}}} \ge 1,
+\end{equation}
+with strict inequality $\mathcal{K}_*^{\FDS} > 1$ whenever $\Lambda_{\mathrm{out}} > 0$.
+\item \emph{(Exact loss-regularized variational readout and finite-loss lower bound)} For every $\Omega > 0$ and $\Lambda_{\mathrm{out}} > 0$, minimizing~\eqref{eq:lossy_Sh_general} over all homodyne angles $\zeta \in (0,\pi)$ yields the unique loss-regularized optimal angle \leavevmode\phantomsection\label{nt:cstar}$c_*(\Omega) := \cot\zeta_*(\Omega)$ and exact sensitivity
+\begin{equation}\label{eq:vr_loss_reg}
+\cot\zeta_*(\Omega) = \frac{V_{\mathrm{in}}}{V_{\mathrm{in}} + \tilde{\Lambda}_{\mathrm{out}}}\,\mathcal{K}(\Omega), \qquad
+\frac{S_h^{\VR,*}(\Omega)}{S_h^{\SQL}(\Omega)} = \frac{V_{\mathrm{in}} + \tilde{\Lambda}_{\mathrm{out}}}{2\mathcal{K}(\Omega)} + \frac{V_{\mathrm{in}}\tilde{\Lambda}_{\mathrm{out}}}{V_{\mathrm{in}} + \tilde{\Lambda}_{\mathrm{out}}}\,\frac{\mathcal{K}(\Omega)}{2}.
+\end{equation}
+Consequently, minimizing over both $\zeta$ and $\mathcal{K} > 0$ recovers the exact finite-loss form of the Kimble--Levin--Matsko--Thorne--Vyatchanin squeezed-variational SQL-beating floor \cite{Kimble02},
+\begin{equation}\label{eq:vr_global_floor}
+\min_{\mathcal{K} > 0,\,\zeta\in(0,\pi)}\,\frac{S_h(\Omega)}{S_h^{\SQL}(\Omega)} = \sqrt{V_{\mathrm{in}}\,\tilde{\Lambda}_{\mathrm{out}}} = \sqrt{V_{\mathrm{in}}\,\frac{\Lambda_{\mathrm{out}}}{1 - \Lambda_{\mathrm{out}}}},
+\end{equation}
+attained at $\mathcal{K}_*^{\VR} = (V_{\mathrm{in}} + \tilde{\Lambda}_{\mathrm{out}})/\sqrt{V_{\mathrm{in}}\tilde{\Lambda}_{\mathrm{out}}}$ (recovering in the small-loss, zero-jitter limit the loss-regularized variational readout and $(e^{-2r}\Lambda_{\mathrm{out}})^{1/4}$ amplitude floor of~\cite{Kimble02} while extending both explicitly to arbitrary finite $\Lambda_{\mathrm{in}},\Lambda_{\mathrm{out}},\sigma_\phi$); by contrast, naive lossless variational readout ($\cot\zeta = \mathcal{K}$) incurs the full readout-loss penalty $\frac{1}{2}\tilde{\Lambda}_{\mathrm{out}}\mathcal{K}$ at high $\mathcal{K}$, exceeding the regularized optimum~\eqref{eq:vr_loss_reg} by $\frac{\tilde{\Lambda}_{\mathrm{out}}^2}{2(V_{\mathrm{in}}+\tilde{\Lambda}_{\mathrm{out}})}\mathcal{K}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Because $\delta\phi \sim \mathcal{N}(0,\sigma_\phi^2)$ has characteristic function $\E[e^{2i\delta\phi}] = e^{-2\sigma_\phi^2}$, taking the real part of $e^{2i\phi}\E[e^{2i\delta\phi}]$ gives $\E[\cos(2\phi+2\delta\phi)] = e^{-2\sigma_\phi^2}\cos 2\phi$. Writing $\cosh 2r - e^{-2\sigma_\phi^2}\sinh 2r = \frac{1+e^{-2\sigma_\phi^2}}{2}e^{-2r} + \frac{1-e^{-2\sigma_\phi^2}}{2}e^{2r}$, both coefficients are strictly positive for $\sigma_\phi > 0$, making $V_{\mathrm{eff}}(r)$ strictly convex on $\R$. Applying AM--GM equates the two exponentials at $e^{4r_*} = \frac{1+e^{-2\sigma_\phi^2}}{1-e^{-2\sigma_\phi^2}} = \coth(\sigma_\phi^2)$ and evaluates their sum to $2\sqrt{\frac{1-e^{-4\sigma_\phi^2}}{4}} = \sqrt{1-e^{-4\sigma_\phi^2}}$, proving~\eqref{eq:jitter_opt}.
+
+(2)~At the photodetector, the signal amplitude is attenuated by $\sqrt{1-\Lambda_{\mathrm{out}}}$, so its squared magnitude is $(1-\Lambda_{\mathrm{out}})\cdot 2\mathcal{K}\sin^2\zeta/S_h^{\SQL}$, while the detected noise variance is $(1-\Lambda_{\mathrm{out}})\mathbf{u}^\top\mathbf{V}_{\mathrm{in}}^{\loss}\mathbf{u} + \Lambda_{\mathrm{out}}\|\mathbf{v}_\zeta\|^2$. Since $\|\mathbf{v}_\zeta\|^2 = 1 = \sin^2\zeta(1+\cot^2\zeta)$ and $\mathbf{u}^\top\mathbf{V}_{\mathrm{in}}^{\loss}\mathbf{u} = \sin^2\zeta[1+(\mathcal{K}-\cot\zeta)^2]V_{\mathrm{in}}$ along $\phi = \phi_{\opt}$, dividing detected noise by detected signal squared gives~\eqref{eq:lossy_Sh_general}. At $\zeta=\pi/2$ ($\cot\zeta=0$),~\eqref{eq:lossy_Sh_general} simplifies to $\frac{1}{2}V_{\mathrm{in}}\mathcal{K} + \frac{V_{\mathrm{in}}+\tilde{\Lambda}_{\mathrm{out}}}{2\mathcal{K}}$, whose unique AM--GM minimum over $\mathcal{K}>0$ is~\eqref{eq:fds_loss_floor}.
+
+(3)~Setting $c = \cot\zeta$ in~\eqref{eq:lossy_Sh_general}, the bracket \leavevmode\phantomsection\label{nt:Qc}$Q(c) = V_{\mathrm{in}}(1 + \mathcal{K}^2 - 2\mathcal{K}c + c^2) + \tilde{\Lambda}_{\mathrm{out}}(1+c^2) = (V_{\mathrm{in}}+\tilde{\Lambda}_{\mathrm{out}})c^2 - 2 V_{\mathrm{in}}\mathcal{K}c + V_{\mathrm{in}}(1+\mathcal{K}^2) + \tilde{\Lambda}_{\mathrm{out}}$ is a strictly convex quadratic in $c$ minimized uniquely at $c_* = \frac{V_{\mathrm{in}}}{V_{\mathrm{in}}+\tilde{\Lambda}_{\mathrm{out}}}\mathcal{K}$, where $Q(c_*) = (V_{\mathrm{in}}+\tilde{\Lambda}_{\mathrm{out}}) + \frac{V_{\mathrm{in}}\tilde{\Lambda}_{\mathrm{out}}}{V_{\mathrm{in}}+\tilde{\Lambda}_{\mathrm{out}}}\mathcal{K}^2$. Dividing by $2\mathcal{K}$ proves~\eqref{eq:vr_loss_reg}, and a final AM--GM minimization over $\mathcal{K}>0$ yields~\eqref{eq:vr_global_floor}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_phase_jitter_optimal_squeezing.pdf}
+\caption{Phase-jitter squeezing turnover and irreducible metrology ceiling (\Cref{thm:loss_jitter}). (a)~Measured quantum noise reduction versus injected squeezing at $\Lambda_{\tot}=10\%$ across $\sigma_\phi\in[0,100]\,\mathrm{mrad}$ with exact turnover points $r_*(\sigma_\phi)$~\eqref{eq:jitter_opt} marked by circles ($15.23\,\mathrm{dB}$ at $\sigma_\phi=30\,\mathrm{mrad}$). (b)~Irreducible squeezing contours $V_{\min}(\Lambda_{\tot},\sigma_\phi)$ with aLIGO O4, Virgo O4, aLIGO A+, and ET/CE operating points.}
+\label{fig:jitter_opt}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_loss_asymmetry_var_readout.pdf}
+\caption{Injection-versus-readout loss non-commutativity and loss-regularized variational readout (\Cref{thm:loss_jitter}). (a)~Identical $10\%$ loss applied purely at injection versus purely at readout across $\mathcal{K}(\Omega)$ at $10\,\mathrm{dB}$ squeezing. (b)~Comparison of fixed $\zeta=\pi/2$ FDS, naive variational readout ($\cot\zeta=\mathcal{K}$), and exact loss-regularized variational readout ($\cot\zeta_*$) at $10\,\mathrm{dB}$ injected squeezing and $\Lambda_{\mathrm{in}}=\Lambda_{\mathrm{out}}=5\%$, saturating $\sqrt{V_{\mathrm{in}}\tilde{\Lambda}_{\mathrm{out}}}=0.087$.}
+\label{fig:loss_vr}
+\end{figure}
+
+\section{Filter-Cavity Rotation Matching and Sideband Dephasing}\label{sec:filter}
+
+Broadband frequency-dependent squeezing is realized experimentally by reflecting the squeezed vacuum beam off a detuned optical filter cavity of length \leavevmode\phantomsection\label{nt:Lf}$L_f > 0$, input-coupler half-bandwidth \leavevmode\phantomsection\label{nt:gamf}$\gamma_f > 0$, round-trip optical power loss \leavevmode\phantomsection\label{nt:Lamrt}$\Lambda_{\rt} \ge 0$ (loss half-bandwidth \leavevmode\phantomsection\label{nt:gamloss}$\gamma_{\loss} := \frac{c\Lambda_{\rt}}{4 L_f}$, total half-bandwidth \leavevmode\phantomsection\label{nt:gamtot}$\gamma_{\tot} := \gamma_f + \gamma_{\loss}$), and cavity detuning \leavevmode\phantomsection\label{nt:Deltaf}$\Delta_f = \omega_c - \omega_0 \in \R$ \cite{Kimble02,Khalili10,Evans13FC,Kwee14FC}. In the causal $e^{-i\Omega t}$ convention, the single-sideband complex reflection amplitude at audio sideband $\pm\Omega$ is
+\begin{equation}\label{eq:r_fc}
+r_f(\Omega) := \frac{(\gamma_f - \gamma_{\loss}) + i(\Omega - \Delta_f)}{(\gamma_f + \gamma_{\loss}) - i(\Omega - \Delta_f)}, \qquad
+r_\pm := r_f(\pm\Omega), \qquad \rho_\pm(\Omega) := |r_\pm| \in [0, 1],
+\end{equation}
+whose pole $\Omega = \Delta_f - i\gamma_{\tot}$ lies strictly in the lower half-plane. Define the mean power reflectivity \leavevmode\phantomsection\label{nt:Rbar}$\bar{R}(\Omega) := \frac{1}{2}\bigl(\rho_+(\Omega)^2 + \rho_-(\Omega)^2\bigr)$, the quadrature rotation angle \leavevmode\phantomsection\label{nt:alphafc}$\alpha_{\fc}(\Omega) := \frac{1}{2}\arg(r_+ r_-)$, and the dimensionless loss ratio \leavevmode\phantomsection\label{nt:epsf}$\epsilon_f := \gamma_{\loss}/\gamma_f \ge 0$. Under the two-photon unitary map~\eqref{eq:U_twophoton}, reflection acts via $\mathbf{R}_{\fc}(\Omega) := \mathbf{U}\operatorname{diag}(r_+, r_-^*)\mathbf{U}^\dagger$, mapping an input phase-squeezed state $\mathbf{V}_0 = \operatorname{diag}(e^{2r}, e^{-2r})$ to the output covariance \leavevmode\phantomsection\label{nt:Vfc}$\mathbf{V}_{\fc}(\Omega) := \mathbf{R}_{\fc}\mathbf{V}_0\mathbf{R}_{\fc}^\dagger + (\mathbf{I}_2 - \mathbf{R}_{\fc}\mathbf{R}_{\fc}^\dagger)$.
+
+\begin{theorem}[Filter-cavity matching, AM--GM error peak, three-term dephasing, and minimum length]\label{thm:filter_cavity}
+For a single optical filter cavity~\eqref{eq:r_fc} driven by a phase-squeezed vacuum beam of squeeze factor $r \ge 0$:
+\begin{enumerate}
+\item \emph{(Exact lossless $\Omega^{-2}$ matching and AM--GM finite-bandwidth error peak)} When $\gamma_{\loss} = 0$, the quadrature rotation angle obeys $\tan\alpha_{\fc}(\Omega) = -\frac{2\gamma_f\Delta_f}{\Omega^2+\gamma_f^2-\Delta_f^2}$. Choosing red detuning $\Delta_f = -\gamma_f = -\Omega_0/\sqrt{2}$ yields the exact identity $\tan\alpha_{\fc}(\Omega) \equiv \Omega_0^2/\Omega^2$ for all $\Omega > 0$. Against the full finite-bandwidth RSE target \leavevmode\phantomsection\label{nt:aopt}$\alpha_{\opt}(\Omega) = \arctan\mathcal{K}(\Omega)$ from~\eqref{eq:Kimble_K} with ratio \leavevmode\phantomsection\label{nt:rho_rat}$\rho := \Omega_0/\gamma > 0$, the rotation error $\alpha_{\fc}(\Omega) - \alpha_{\opt}(\Omega) > 0$ achieves its unique global maximum at \leavevmode\phantomsection\label{nt:Omstar}$\Omega_* = (2\Omega_0^4\gamma^2)^{1/6}$ with exact value
+\begin{equation}\label{eq:amgm_rot_peak}
+\max_{\Omega > 0}\bigl(\alpha_{\fc}(\Omega) - \alpha_{\opt}(\Omega)\bigr) = \arctan\!\left(\frac{\rho^2}{1 + 3\cdot 2^{-2/3}\rho^{4/3}}\right).
+\end{equation}
+\item \emph{(Exact three-term differential-sideband dephasing decomposition)} For arbitrary $\gamma_{\loss} \ge 0$ and every real measurement unit vector \leavevmode\phantomsection\label{nt:utheta}$\hat{\mathbf{u}}_\theta = (-\sin\theta,\cos\theta)^\top$, the reflected quadrature variance admits the exact closed-form decomposition
+\begin{equation}\label{eq:fc_3term}
+\begin{aligned}
+\hat{\mathbf{u}}_\theta^\top \mathbf{V}_{\fc}(\Omega)\hat{\mathbf{u}}_\theta &= \underbrace{\bigl(1 - \bar{R}(\Omega)\bigr)}_{\text{vacuum loss}} + \underbrace{\rho_+(\Omega)\rho_-(\Omega)\,e^{-2r}}_{\text{surviving squeezing}} + \underbrace{\frac{1}{2}\bigl(\rho_+(\Omega) - \rho_-(\Omega)\bigr)^2\cosh 2r}_{\text{differential-sideband dephasing}} \\
+&\quad + \rho_+(\Omega)\rho_-(\Omega)\sinh 2r\,\Bigl[1 - \cos\bigl(2(\alpha_{\fc}(\Omega) - \theta)\bigr)\Bigr].
+\end{aligned}
+\end{equation}
+\item \emph{(Exact worse-sideband floor and matched minimum filter-cavity length law)} Along the aligned quadrature $\theta = \alpha_{\fc}(\Omega)$, let \leavevmode\phantomsection\label{nt:Vfcal}$V_{\fc}^{\alignedtag}(\Omega; r) := \hat{\mathbf{u}}_{\alpha_{\fc}}^\top\mathbf{V}_{\fc}(\Omega)\hat{\mathbf{u}}_{\alpha_{\fc}}$. Whenever $\rho_+(\Omega) \neq \rho_-(\Omega)$, minimizing~\eqref{eq:fc_3term} over all finite squeezing $r \ge 0$ yields the unique optimum \leavevmode\phantomsection\label{nt:rfcstar}$r_*^{\fc}(\Omega)$ and exact worse-sideband floor
+\begin{equation}\label{eq:worse_sideband}
+e^{2r_*^{\fc}(\Omega)} = \frac{\rho_+(\Omega) + \rho_-(\Omega)}{\bigl|\rho_+(\Omega) - \rho_-(\Omega)\bigr|}, \qquad
+\min_{r \ge 0}\,V_{\fc}^{\alignedtag}(\Omega; r) = 1 - \min\bigl(\rho_+(\Omega)^2,\, \rho_-(\Omega)^2\bigr).
+\end{equation}
+In particular, for an overcoupled filter cavity ($\gamma_{\loss} < \gamma_f$, equivalently $\epsilon_f < 1$, which is required for a full quadrature rotation across $\Omega_0$) with $\gamma_f$ and $\Delta_f$ held at their lossless matched values $\Delta_f = -\gamma_f = -\Omega_0/\sqrt{2}$, achieving a resonant variance at most \leavevmode\phantomsection\label{nt:etastar}$\eta_* \in (0, 1)$ (target squeezing \leavevmode\phantomsection\label{nt:DdB}$D_{\mathrm{dB}} = -10\log_{10}\eta_*$) at $\Omega = |\Delta_f|$ requires $\frac{4\epsilon_f}{(1+\epsilon_f)^2} \le \eta_*$ with $\epsilon_f < 1$, establishing the exact matched minimum filter-cavity length law
+\begin{equation}\label{eq:Lf_min_law}
+L_f \ge L_f^{\min}(\Omega_0, \Lambda_{\rt}, \eta_*) := \frac{c\,\Lambda_{\rt}}{2\sqrt{2}\,\Omega_0}\,\frac{1 + \sqrt{1 - \eta_*}}{1 - \sqrt{1 - \eta_*}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~At $\gamma_{\loss} = 0$, $r_+ r_- = \frac{[\gamma_f + i(\Omega-\Delta_f)][\gamma_f + i(-\Omega-\Delta_f)]}{[\gamma_f - i(\Omega-\Delta_f)][\gamma_f - i(-\Omega-\Delta_f)]} = \frac{(\Omega^2+\gamma_f^2-\Delta_f^2) - 2i\gamma_f\Delta_f}{(\Omega^2+\gamma_f^2-\Delta_f^2) + 2i\gamma_f\Delta_f} = e^{2i\alpha_{\fc}}$, whence $\tan\alpha_{\fc} = -\frac{2\gamma_f\Delta_f}{\Omega^2+\gamma_f^2-\Delta_f^2}$. Setting $\Delta_f = -\gamma_f = -\Omega_0/\sqrt{2}$ eliminates $\gamma_f^2-\Delta_f^2$ and sets $-2\gamma_f\Delta_f = \Omega_0^2$, giving $\tan\alpha_{\fc} \equiv \Omega_0^2/\Omega^2$. Writing \leavevmode\phantomsection\label{nt:AB1}$A_1 = \Omega_0^2/\Omega^2$ and $B_1 = \mathcal{K}(\Omega) = A_1/(1+\Omega^2/\gamma^2) < A_1$, the tangent subtraction formula yields
+\[
+\tan\bigl(\alpha_{\fc}(\Omega) - \alpha_{\opt}(\Omega)\bigr) = \frac{A_1 - B_1}{1 + A_1 B_1} = \frac{A_1(\Omega^2/\gamma^2)}{(1+\Omega^2/\gamma^2) + A_1^2} = \frac{\rho^2}{1 + \Omega^2/\gamma^2 + \Omega_0^4/\Omega^4}.
+\]
+Applying three-term AM--GM to $\frac{\Omega^2}{2\gamma^2} + \frac{\Omega^2}{2\gamma^2} + \frac{\Omega_0^4}{\Omega^4} \ge 3\bigl(\frac{\Omega_0^4}{4\gamma^4}\bigr)^{1/3} = 3\cdot 2^{-2/3}\rho^{4/3}$ yields equality uniquely at $\frac{\Omega_*^2}{2\gamma^2} = \frac{\Omega_0^4}{\Omega_*^4}$, i.e., $\Omega_* = (2\Omega_0^4\gamma^2)^{1/6}$, proving~\eqref{eq:amgm_rot_peak}.
+
+(2)~In the sideband basis~\eqref{eq:U_twophoton}, $\mathbf{U}^\dagger\mathbf{V}_0\mathbf{U} = \begin{pmatrix} \cosh 2r & \sinh 2r \\ \sinh 2r & \cosh 2r \end{pmatrix}$. Conjugating by \leavevmode\phantomsection\label{nt:Dmat}$\mathbf{D} = \operatorname{diag}(r_+, r_-^*)$ and adding vacuum loss $\mathbf{I}_2 - \mathbf{D}\mathbf{D}^\dagger = \operatorname{diag}(1-\rho_+^2, 1-\rho_-^2)$ gives
+\[
+\mathbf{U}^\dagger\mathbf{V}_{\fc}\mathbf{U} = \begin{pmatrix} 1 - \rho_+^2 + \rho_+^2\cosh 2r & r_+ r_- \sinh 2r \\ r_+^* r_-^* \sinh 2r & 1 - \rho_-^2 + \rho_-^2\cosh 2r \end{pmatrix}.
+\]
+Since $\mathbf{U}^\dagger\hat{\mathbf{u}}_\theta = \frac{i}{\sqrt{2}}(e^{i\theta}, -e^{-i\theta})^\top$, evaluating $(\mathbf{U}^\dagger\hat{\mathbf{u}}_\theta)^\dagger(\mathbf{U}^\dagger\mathbf{V}_{\fc}\mathbf{U})(\mathbf{U}^\dagger\hat{\mathbf{u}}_\theta)$ gives
+\[
+\hat{\mathbf{u}}_\theta^\top \mathbf{V}_{\fc}\hat{\mathbf{u}}_\theta = (1 - \bar{R}) + \bar{R}\cosh 2r - \rho_+\rho_-\cos\bigl(2(\alpha_{\fc}-\theta)\bigr)\sinh 2r.
+\]
+Using the exact algebraic identity $\bar{R}\cosh 2r - \rho_+\rho_-\sinh 2r = \rho_+\rho_- e^{-2r} + (\bar{R} - \rho_+\rho_-)\cosh 2r = \rho_+\rho_- e^{-2r} + \frac{1}{2}(\rho_+ - \rho_-)^2\cosh 2r$ establishes~\eqref{eq:fc_3term}.
+
+(3)~At $\theta = \alpha_{\fc}$, rearranging the squeezing and dephasing terms into exponentials produces the perfect-square factorization
+\[
+V_{\fc}^{\alignedtag}(\Omega; r) = (1 - \bar{R}) + \frac{1}{4}(\rho_+ + \rho_-)^2 e^{-2r} + \frac{1}{4}(\rho_+ - \rho_-)^2 e^{2r}.
+\]
+Applying AM--GM over $r \ge 0$ yields unique equality at $e^{2r_*^{\fc}} = (\rho_++\rho_-)/|\rho_+-\rho_-|$ with minimum value
+\[
+1 - \frac{\rho_+^2+\rho_-^2}{2} + \frac{1}{2}\bigl|\rho_+^2 - \rho_-^2\bigr| = 1 - \min(\rho_+^2, \rho_-^2),
+\]
+proving~\eqref{eq:worse_sideband}. At $\Omega = |\Delta_f| = \gamma_f = \Omega_0/\sqrt{2}$ (with $\Delta_f = -\gamma_f$), the lower sideband $-\Omega = \Delta_f$ is directly on resonance, giving $1 - \rho_-^2 = 1 - \bigl(\frac{\gamma_f-\gamma_{\loss}}{\gamma_f+\gamma_{\loss}}\bigr)^2 = \frac{4\epsilon_f}{(1+\epsilon_f)^2} > 1 - \rho_+^2 = \frac{4\epsilon_f}{(1+\epsilon_f)^2 + 4}$. Enforcing $\frac{4\epsilon_f}{(1+\epsilon_f)^2} \le \eta_*$ under the overcoupled hypothesis $\epsilon_f \in (0, 1)$ selects the unique physical root $\epsilon_f \le \frac{1-\sqrt{1-\eta_*}}{1+\sqrt{1-\eta_*}}$ (an undercoupled cavity $\epsilon_f > 1$ reflects predominantly off the input coupler without entering the cavity or rotating the squeezing ellipse). Substituting $\epsilon_f = \frac{c\Lambda_{\rt}}{4 L_f \gamma_f} = \frac{c\Lambda_{\rt}}{2\sqrt{2}\,L_f\Omega_0}$ proves~\eqref{eq:Lf_min_law}.
+\end{proof}
+
+Confronting~\eqref{eq:amgm_rot_peak} and~\eqref{eq:Lf_min_law} directly with observatory hardware yields quantitative insight: for aLIGO O4 ($f_0 = 44.24\,\mathrm{Hz}$, $f_p = 450\,\mathrm{Hz}$, $\Lambda_{\rt} = 60\,\mathrm{ppm}$), the finite-bandwidth mismatch peaks at only $8.90\,\mathrm{mrad}$ ($0.51^\circ$) near $110\,\mathrm{Hz}$, while~\eqref{eq:Lf_min_law} requires $L_f^{\min} = 241.5\,\mathrm{m}$ for $5\,\mathrm{dB}$ and $316.9\,\mathrm{m}$ for $6\,\mathrm{dB}$ at resonance---immediately surrounding LIGO's installed $298\,\mathrm{m}$ filter cavity \cite{Ganapathy23O4}. For the low-frequency band of Einstein Telescope ($f_{\SQL}\approx 10\,\mathrm{Hz}$, $\Lambda_{\rt} = 60\,\mathrm{ppm}$), reaching $10\,\mathrm{dB}$ demands $L_f^{\min} = 3.84\,\mathrm{km}$ (rising to $6.4\,\mathrm{km}$ at $100\,\mathrm{ppm}$), consistent with the $10\,\mathrm{km}$ filter-cavity baseline adopted for ET-LF \cite{Punturo10ET,Hild11ETD,Branchesi23ET}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_filter_cavity_rotation_matching.pdf}
+\caption{Single-filter-cavity rotation matching and exact three-term dephasing decomposition (\Cref{thm:filter_cavity}). (a)~Lossless filter rotation versus exact RSE target $\arctan\mathcal{K}(f)$ for aLIGO O4 and residual error peaking at the exact AM--GM dot ($8.90\,\mathrm{mrad}$). (b)~Exact three-term decomposition~\eqref{eq:fc_3term} for the aLIGO O4 $298\,\mathrm{m}$ filter cavity ($\Lambda_{\rt}=60\,\mathrm{ppm}$, $12\,\mathrm{dB}$ injected) touching the exact worse-sideband floor $1-\min(\rho_+^2,\rho_-^2)$ near resonance.}
+\label{fig:fc_match}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_filter_cavity_length_law.pdf}
+\caption{Worse-sideband resonant optimum and minimum filter-cavity length law (\Cref{thm:filter_cavity}). (a)~Resonant filter-cavity squeezing versus injected squeezing for $L_f\in[50, 10000]\,\mathrm{m}$ ($\Lambda_{\rt}=60\,\mathrm{ppm}$) with exact $r_*^{\fc}$ optima~\eqref{eq:worse_sideband} marked by circles. (b)~Exact minimum length law~\eqref{eq:Lf_min_law} versus $f_{\SQL}$ with aLIGO O4 ($298\,\mathrm{m}$), Virgo O4 ($285\,\mathrm{m}$), CE ($4\,\mathrm{km}$), and ET-LF ($10\,\mathrm{km}$) hardware points.}
+\label{fig:fc_len}
+\end{figure}
+
+\section{Optical-Spring Routh--Hurwitz Stability and Dual-Dip SQL Beating}\label{sec:spring}
+
+Detuning a signal-recycling (SR) cavity by \leavevmode\phantomsection\label{nt:deltsr}$\delta_{\sr} \in \R$ with SR half-bandwidth \leavevmode\phantomsection\label{nt:gamsr}$\gamma_{\sr} > 0$ couples the intracavity optical quadratures \leavevmode\phantomsection\label{nt:cvec}$\mathbf{c}(\Omega) = (c_1, c_2)^\top$ to the differential mirror displacement \leavevmode\phantomsection\label{nt:xdisp}$x(\Omega)$ via the single-mode Heisenberg--Langevin equations with optomechanical coupling \leavevmode\phantomsection\label{nt:G0}$G_0$ \cite{BuonannoChen01,BuonannoChen02,DanilishinKhalili12}
+\begin{equation}\label{eq:sr_hl}
+\begin{pmatrix} \gamma_{\sr}-i\Omega & \delta_{\sr} \\ -\delta_{\sr} & \gamma_{\sr}-i\Omega \end{pmatrix}\mathbf{c} = \sqrt{2\gamma_{\sr}}\,\mathbf{a} + \begin{pmatrix} 0 \\ G_0 x \end{pmatrix}, \qquad
+\mathbf{b} = -\mathbf{a} + \sqrt{2\gamma_{\sr}}\,\mathbf{c},
+\end{equation}
+together with the differential test-mass equation of motion (including optional viscous mechanical/feedback damping rate \leavevmode\phantomsection\label{nt:gamm}$\gamma_m \ge 0$):
+\begin{equation}\label{eq:sr_mech}
+\mu_{\red}(-\Omega^2 - 2i\gamma_m\Omega)\,x(\Omega) = \hbar G_0 c_1(\Omega) - \mu_{\red}\Omega^2 L\,h(\Omega),
+\end{equation}
+where the optomechanical power parameter is \leavevmode\phantomsection\label{nt:thetasr}$\theta_{\sr} := \frac{\hbar G_0^2}{\mu_{\red}} = \frac{8\omega_0 P_{\arm}}{m L c} = \frac{\Theta}{2} > 0$. Define the cavity optical denominator \leavevmode\phantomsection\label{nt:Dc}$D_c(\Omega) := (\gamma_{\sr}-i\Omega)^2 + \delta_{\sr}^2$ and the coupled optomechanical characteristic polynomial \leavevmode\phantomsection\label{nt:Pchar}$P_{\mathrm{char}}(\Omega) := (-\Omega^2 - 2i\gamma_m\Omega)D_c(\Omega) + \theta_{\sr}\delta_{\sr}$.
+
+\begin{theorem}[Detuned SR symplectic matrix, Routh--Hurwitz boundary, and dual-dip SQL beating]\label{thm:optical_spring}
+For the detuned signal-recycled optomechanical system~\eqref{eq:sr_hl}--\eqref{eq:sr_mech}:
+\begin{enumerate}
+\item \emph{(Exact $D_c$ cancellation and symplectic unitarity)} In the free-mass limit ($\gamma_m = 0$), the optical denominator $D_c(\Omega)$ cancels identically from every entry of the dark-port input--output map $\mathbf{b}(\Omega) = \mathbf{M}_{\sr}(\Omega)\mathbf{a}(\Omega) + \mathbf{g}_{\sr}(\Omega)\frac{h(\Omega)}{h_{\SQL}(\Omega)}$, yielding the exact real-numerator transfer matrix
+\begin{equation}\label{eq:Msr_exact}
+\mathbf{M}_{\sr}(\Omega) = \frac{1}{P_{\mathrm{char}}(\Omega)}\begin{pmatrix} C_{11}(\Omega) & C_{12}(\Omega) \\ C_{21}(\Omega) & C_{22}(\Omega) \end{pmatrix}, \qquad
+\mathbf{g}_{\sr}(\Omega) = \frac{\Omega\sqrt{4\gamma_{\sr}\theta_{\sr}}}{P_{\mathrm{char}}(\Omega)}\begin{pmatrix} \delta_{\sr} \\ -(\gamma_{\sr} - i\Omega) \end{pmatrix},
+\end{equation}
+with $C_{11}(\Omega) = C_{22}(\Omega) := -\Omega^2(\gamma_{\sr}^2 + \Omega^2 - \delta_{\sr}^2) - \theta_{\sr}\delta_{\sr}$, $C_{12}(\Omega) := 2\gamma_{\sr}\delta_{\sr}\Omega^2$, and $C_{21}(\Omega) := -2\gamma_{\sr}\delta_{\sr}\Omega^2 + 2\gamma_{\sr}\theta_{\sr}$. For all $\Omega, \gamma_{\sr}, \delta_{\sr}, \theta_{\sr}$, $\mathbf{M}_{\sr}(\Omega)$ obeys exact two-photon symplectic unitarity $\mathbf{M}_{\sr}(\Omega)\mathbf{J}\mathbf{M}_{\sr}(-\Omega)^\top = \mathbf{J}$ and reduces to~\eqref{eq:io_tuned} at $\delta_{\sr}=0$.
+\item \emph{(Exact Routh--Hurwitz stability threshold and Hopf frequency)} Writing \leavevmode\phantomsection\label{nt:slap}$s = -i\Omega$, the coupled damped characteristic polynomial $P_{\mathrm{stab}}(s) := (s^2 + 2\gamma_m s)[(s+\gamma_{\sr})^2 + \delta_{\sr}^2] + \theta_{\sr}\delta_{\sr}$ is strictly unstable for all $\delta_{\sr}\neq 0$ whenever $\gamma_m = 0$. For $\gamma_m > 0$, all four poles satisfy $\operatorname{Re}(s) < 0$ if and only if $\delta_{\sr} > 0$ and
+\begin{equation}\label{eq:routh_hurwitz}
+0 < \theta_{\sr}\delta_{\sr} < \Theta_{\crit}(\gamma_{\sr}, \delta_{\sr}, \gamma_m) := \frac{\gamma_m\gamma_{\sr}(\gamma_{\sr}^2+\delta_{\sr}^2)\bigl[\gamma_{\sr}^2 + \delta_{\sr}^2 + 4\gamma_m(\gamma_{\sr}+\gamma_m)\bigr]}{(\gamma_{\sr}+\gamma_m)^2}.
+\end{equation}
+At $\theta_{\sr}\delta_{\sr} = \Theta_{\crit}$, a complex-conjugate pole pair crosses the imaginary axis in a Hopf bifurcation at the exact frequency \leavevmode\phantomsection\label{nt:OmHopf}$\Omega_{\Hopf} = \sqrt{\frac{\gamma_m}{\gamma_{\sr}+\gamma_m}(\gamma_{\sr}^2+\delta_{\sr}^2)}$.
+\item \emph{(Exact zero-squeezing sub-SQL identities and dual-dip product law)} For unsqueezed vacuum input ($r = 0$) at phase readout $\zeta = \pi/2$ ($\delta_{\sr} > 0$) in the free-mass $\gamma_m = 0$ spectrum (and assuming a linear feedback control loop that stabilizes the open-loop optical-spring pole of Part~(2) without altering the strain signal-to-noise ratio \cite{BuonannoChen01,BuonannoChen02}), the strain noise ratio is $\frac{S_h^{\SR}(\Omega;\pi/2)}{S_h^{\SQL}(\Omega)} = \frac{C_{21}(\Omega)^2 + C_{22}(\Omega)^2}{4\gamma_{\sr}\theta_{\sr}\Omega^2(\gamma_{\sr}^2+\Omega^2)}$ and obeys three exact closed-form laws:
+\begin{itemize}
+\item At the exact radiation-pressure cancellation frequency \leavevmode\phantomsection\label{nt:Om1}$\Omega_1 := \sqrt{\theta_{\sr}/\delta_{\sr}}$, $C_{21}(\Omega_1) \equiv 0$ and
+\begin{equation}\label{eq:sr_om1}
+\frac{S_h^{\SR}(\Omega_1; \pi/2)}{S_h^{\SQL}(\Omega_1)} = \frac{\gamma_{\sr}}{4\delta_{\sr}} + \frac{\theta_{\sr}}{4\gamma_{\sr}\delta_{\sr}^2},
+\end{equation}
+which surpasses the free-mass SQL whenever $\delta_{\sr} > \gamma_{\sr}/4$ and $\theta_{\sr} < \gamma_{\sr}\delta_{\sr}(4\delta_{\sr}-\gamma_{\sr})$.
+\item Whenever $\delta_{\sr} > \gamma_{\sr}$ and $4\theta_{\sr}\delta_{\sr} < (\delta_{\sr}^2 - \gamma_{\sr}^2)^2$, $C_{22}(\Omega) = 0$ has two positive coupled-resonance roots \leavevmode\phantomsection\label{nt:Ompm}$\Omega_\pm := \bigl\{\frac{1}{2}[(\delta_{\sr}^2-\gamma_{\sr}^2) \pm \sqrt{(\delta_{\sr}^2-\gamma_{\sr}^2)^2 - 4\theta_{\sr}\delta_{\sr}}]\bigr\}^{1/2}$ (optical-spring mode $\Omega_-$ and optical-cavity mode $\Omega_+$), at which
+\begin{equation}\label{eq:sr_ompm}
+\frac{S_h^{\SR}(\Omega_\pm; \pi/2)}{S_h^{\SQL}(\Omega_\pm)} = \frac{\gamma_{\sr}(\gamma_{\sr}^2 + \Omega_\pm^2)}{\delta_{\sr}\,\Omega_\mp^2},
+\qquad
+\frac{S_h^{\SR}(\Omega_-)}{S_h^{\SQL}(\Omega_-)}\cdot\frac{S_h^{\SR}(\Omega_+)}{S_h^{\SQL}(\Omega_+)} = \frac{\gamma_{\sr}^2}{\delta_{\sr}^2}\!\left(1 + \frac{\gamma_{\sr}^2\delta_{\sr}}{\theta_{\sr}}\right).
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Inverting the $2\times 2$ matrix in~\eqref{eq:sr_hl} gives $c_1 = \frac{\sqrt{2\gamma_{\sr}}}{D_c}[(\gamma_{\sr}-i\Omega)a_1 - \delta_{\sr}a_2] - \frac{\delta_{\sr}G_0}{D_c}x$. Substituting into~\eqref{eq:sr_mech} (at $\gamma_m=0$) yields
+\[
+P_{\mathrm{char}}(\Omega)\,x = \frac{\sqrt{2\gamma_{\sr}}\,\theta_{\sr}}{G_0}\bigl[(\gamma_{\sr}-i\Omega)a_1 - \delta_{\sr}a_2\bigr] - \Omega^2 D_c(\Omega)L\,h.
+\]
+Inserting $x$ back into $\mathbf{b} = -\mathbf{a} + \sqrt{2\gamma_{\sr}}\mathbf{c}$ yields $\mathbf{M}_{\sr} = \mathbf{M}_0 + \frac{2\gamma_{\sr}\theta_{\sr}}{D_c P_{\mathrm{char}}}(-\delta_{\sr},\,\gamma_{\sr}-i\Omega)^\top(\gamma_{\sr}-i\Omega,\,-\delta_{\sr})$, where \leavevmode\phantomsection\label{nt:M0}$\mathbf{M}_0 = \frac{1}{D_c}\begin{pmatrix} \gamma_{\sr}^2+\Omega^2-\delta_{\sr}^2 & -2\gamma_{\sr}\delta_{\sr} \\ 2\gamma_{\sr}\delta_{\sr} & \gamma_{\sr}^2+\Omega^2-\delta_{\sr}^2 \end{pmatrix}$. Expanding the $(1,1)$ numerator over $D_c P_{\mathrm{char}}$ gives $(\gamma_{\sr}^2+\Omega^2-\delta_{\sr}^2)(-\Omega^2 D_c + \theta_{\sr}\delta_{\sr}) - 2\gamma_{\sr}\theta_{\sr}\delta_{\sr}(\gamma_{\sr}-i\Omega) = -\Omega^2(\gamma_{\sr}^2+\Omega^2-\delta_{\sr}^2)D_c - \theta_{\sr}\delta_{\sr}[(\gamma_{\sr}-i\Omega)^2+\delta_{\sr}^2] = D_c C_{11}(\Omega)$; identical cancellations remove $D_c$ from $C_{22} = C_{11}$, $C_{12}$, and $C_{21}$. For the signal vector, substituting $x|_{\mathrm{sig}} = -\frac{\Omega^2 D_c L}{P_{\mathrm{char}}}h$ into $\mathbf{b}|_{\mathrm{sig}} = \frac{\sqrt{2\gamma_{\sr}}G_0}{D_c}(-\delta_{\sr},\,\gamma_{\sr}-i\Omega)^\top x|_{\mathrm{sig}}$ cancels $D_c$, and multiplying by $h_{\SQL} = \sqrt{\frac{2\hbar}{\mu_{\red}L^2\Omega^2}}$ using $\frac{\hbar G_0^2}{\mu_{\red}} = \theta_{\sr}$ gives $\mathbf{g}_{\sr}$ in~\eqref{eq:Msr_exact}. Since $C_{ij}(\Omega)$ are real and even in $\Omega$, $\mathbf{M}_{\sr}(\Omega)\mathbf{J}\mathbf{M}_{\sr}(-\Omega)^\top = \frac{C_{11}^2 - C_{12}C_{21}}{P_{\mathrm{char}}(\Omega)P_{\mathrm{char}}(-\Omega)}\mathbf{J}$; direct expansion confirms $C_{11}^2 - C_{12}C_{21} = P_{\mathrm{char}}(\Omega)P_{\mathrm{char}}(-\Omega)$ identically.
+
+(2)~Expanding $P_{\mathrm{stab}}(s) = s^4 + a_3 s^3 + a_2 s^2 + a_1 s + a_0$ yields \leavevmode\phantomsection\label{nt:ahur}$a_3 = 2(\gamma_{\sr}+\gamma_m)$, $a_2 = \gamma_{\sr}^2+\delta_{\sr}^2+4\gamma_{\sr}\gamma_m$, $a_1 = 2\gamma_m(\gamma_{\sr}^2+\delta_{\sr}^2)$, and $a_0 = \theta_{\sr}\delta_{\sr}$. At $\gamma_m = 0$, $a_1 = 0$, violating the necessary Hurwitz positivity condition for every $\delta_{\sr}\neq 0$. For $\gamma_m > 0$, $a_3, a_2, a_1 > 0$ and \leavevmode\phantomsection\label{nt:Dhur}$\Delta_2 = a_3 a_2 - a_1 = 2\gamma_{\sr}[\gamma_{\sr}^2+\delta_{\sr}^2 + 4\gamma_m(\gamma_{\sr}+\gamma_m)] > 0$ unconditionally, so the Routh--Hurwitz criterion holds if and only if $a_0 > 0$ ($\delta_{\sr} > 0$) and $\Delta_3 = a_1(a_3 a_2 - a_1) - a_3^2 a_0 > 0$, yielding~\eqref{eq:routh_hurwitz}. Setting $s = i\Omega_{\Hopf}$ separates imaginary parts $-a_3\Omega_{\Hopf}^3 + a_1\Omega_{\Hopf} = 0 \implies \Omega_{\Hopf}^2 = a_1/a_3 = \frac{\gamma_m}{\gamma_{\sr}+\gamma_m}(\gamma_{\sr}^2+\delta_{\sr}^2)$ and real parts $\Omega_{\Hopf}^4 - a_2\Omega_{\Hopf}^2 + \Theta_{\crit} = 0$.
+
+(3)~At $\zeta = \pi/2$ and $r = 0$, the output phase noise divided by $|g_{\sr,2}|^2$ is $\frac{C_{21}^2 + C_{22}^2}{4\gamma_{\sr}\theta_{\sr}\Omega^2(\gamma_{\sr}^2+\Omega^2)}$ (the factors $|P_{\mathrm{char}}|^2$ cancel identically). At $\Omega_1^2 = \theta_{\sr}/\delta_{\sr}$, $C_{21}(\Omega_1) = 0$ and $C_{22}(\Omega_1) = -\Omega_1^2(\gamma_{\sr}^2+\Omega_1^2)$, giving $\frac{\Omega_1^4(\gamma_{\sr}^2+\Omega_1^2)^2}{4\gamma_{\sr}\theta_{\sr}\Omega_1^2(\gamma_{\sr}^2+\Omega_1^2)} = \frac{\Omega_1^2(\gamma_{\sr}^2+\Omega_1^2)}{4\gamma_{\sr}\theta_{\sr}} = \frac{\gamma_{\sr}}{4\delta_{\sr}} + \frac{\theta_{\sr}}{4\gamma_{\sr}\delta_{\sr}^2}$. At the coupled resonances $\Omega_\pm^2$ solving $C_{22}(\Omega) = 0$, Vieta's formulas give $\Omega_+^2 + \Omega_-^2 = \delta_{\sr}^2 - \gamma_{\sr}^2$ and $\Omega_+^2\Omega_-^2 = \theta_{\sr}\delta_{\sr}$. Substituting $\theta_{\sr} = \Omega_+^2\Omega_-^2/\delta_{\sr}$ into $C_{21}(\Omega_\pm) = 2\gamma_{\sr}(\theta_{\sr} - \delta_{\sr}\Omega_\pm^2)$ gives $C_{21}(\Omega_\pm) = \frac{2\gamma_{\sr}\Omega_\pm^2}{\delta_{\sr}}(\Omega_\mp^2 - \delta_{\sr}^2) = -\frac{2\gamma_{\sr}\Omega_\pm^2}{\delta_{\sr}}(\gamma_{\sr}^2 + \Omega_\pm^2)$. Squaring and dividing by $4\gamma_{\sr}\theta_{\sr}\Omega_\pm^2(\gamma_{\sr}^2+\Omega_\pm^2)$ cancels $(\gamma_{\sr}^2+\Omega_\pm^2)$ and yields $\frac{\gamma_{\sr}\Omega_\pm^2(\gamma_{\sr}^2+\Omega_\pm^2)}{\theta_{\sr}\delta_{\sr}^2} = \frac{\gamma_{\sr}(\gamma_{\sr}^2+\Omega_\pm^2)}{\delta_{\sr}\Omega_\mp^2}$. Multiplying the two ratios and applying $(\gamma_{\sr}^2+\Omega_-^2)(\gamma_{\sr}^2+\Omega_+^2) = \gamma_{\sr}^4 + \gamma_{\sr}^2(\delta_{\sr}^2-\gamma_{\sr}^2) + \theta_{\sr}\delta_{\sr} = \delta_{\sr}(\gamma_{\sr}^2\delta_{\sr}+\theta_{\sr})$ proves the exact product law in~\eqref{eq:sr_ompm}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_optical_spring_routh_hurwitz.pdf}
+\caption{Optical-spring Hopf bifurcation and exact Routh--Hurwitz stability boundaries (\Cref{thm:optical_spring}). (a)~Complex $s$-plane root locus of the optical-spring pole pair crossing the imaginary axis at $\pm i\Omega_{\Hopf}$ ($\gamma_m/\gamma_{\sr}=0.1$). (b)~Exact stability threshold $\Theta_{\crit}/\gamma_{\sr}^4$~\eqref{eq:routh_hurwitz} versus normalized detuning $\delta_{\sr}/\gamma_{\sr}$ across damping ratios $\gamma_m/\gamma_{\sr}\in[0.02, 0.25]$.}
+\label{fig:spring_rh}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_buonanno_chen_dual_dip_sql.pdf}
+\caption{Zero-squeezing ($r=0$) dual-dip SQL beating in detuned signal recycling (\Cref{thm:optical_spring}; $\gamma_{\sr}/(2\pi)=35\,\mathrm{Hz}$, $\theta_{\sr}=4.2\times 10^8\,\mathrm{s}^{-3}$). (a)~Dual sub-SQL dips at $\delta_{\sr}/(2\pi)=220\,\mathrm{Hz}$ matching the exact coupled-resonance markers $\Omega_-, \Omega_+$~\eqref{eq:sr_ompm} ($100.1\,\mathrm{Hz}$ at $0.048$ and $192.7\,\mathrm{Hz}$ at $0.609$). (b)~Exact cancellation depth~\eqref{eq:sr_om1} versus detuning across power levels.}
+\label{fig:dual_dip}
+\end{figure}
+
+\section{Inspiral SNR Bounds and Observatory Performance}\label{sec:astro}
+
+In real gravitational-wave observatories, total strain noise combines the quantum noise PSD \leavevmode\phantomsection\label{nt:Shq}$S_h^q(f)$ with an additive classical noise floor \leavevmode\phantomsection\label{nt:Shcl}$S_h^{\cl}(f) > 0$ arising from seismic, Newtonian, suspension thermal, and mirror-coating Brownian fluctuations \cite{Buikema20O3,Cahillane22,Ganapathy23O4,Branchesi23ET}. For an inspiraling compact binary of component masses \leavevmode\phantomsection\label{nt:m12}$m_1, m_2$ (total mass $M_{\tot} = m_1+m_2$, chirp mass $\mathcal{M}_c = (m_1 m_2)^{3/5} M_{\tot}^{-1/5}$) truncated at the Schwarzschild innermost stable circular orbit \leavevmode\phantomsection\label{nt:fISCO}$f_{\ISCO} := c^3/(6^{3/2}\pi G M_{\tot})$, the Finn--Chernoff / Cutler--Flanagan matched-filter signal-to-noise ratio (SNR) \leavevmode\phantomsection\label{nt:rhoSNR}$\rho$ and orientation-averaged detection range \leavevmode\phantomsection\label{nt:DR}$D_R$ obey $\rho^2 \propto D_R^2 \propto \leavevmode\phantomsection\label{nt:I7}I_7[S_h] := \int_{f_{\min}}^{f_{\ISCO}} f^{-7/3} S_h(f)^{-1}\,df$ \cite{FinnChernoff93,CutlerFlanagan94,Chen21Horizon}. Define the classical-to-quantum baseline ratio \leavevmode\phantomsection\label{nt:etacl}$\eta_{\cl}(f) := S_h^{\cl}(f)/S_h^{q,0}(f) \ge 0$ (relative to unsqueezed quantum noise $S_h^{q,0}(f)$) and the quantum noise reduction factor \leavevmode\phantomsection\label{nt:kapsq}$\kappa_{\sq}(f) := S_h^{q,\FDS}(f)/S_h^{q,0}(f) > 0$, together with the SNR gain \leavevmode\phantomsection\label{nt:GSNR}$\mathcal{G}_{\SNR} := \rho_{\FDS}/\rho_0$ and Euclidean detection-volume gain \leavevmode\phantomsection\label{nt:GV}$\mathcal{G}_V := \mathcal{G}_{\SNR}^3$.
+
+\begin{theorem}[Exact inspiral SNR and detection-volume gain bounds]\label{thm:astrophysical}
+For any compact binary inspiral band $[f_{\min}, f_{\ISCO}]$ with positive continuous noise densities $S_h^{\cl}(f)$, $S_h^{q,0}(f)$, and $S_h^{q,\FDS}(f)$:
+\begin{enumerate}
+\item \emph{(Sharp two-sided SNR and volume envelopes)} The matched-filter SNR gain $\mathcal{G}_{\SNR}$ obeys the exact frequency-weighted mean identity and two-sided bounds
+\begin{equation}\label{eq:snr_bounds}
+\begin{aligned}
+\inf_{f\in[f_{\min},f_{\ISCO}]}\frac{1 + \eta_{\cl}(f)}{\kappa_{\sq}(f) + \eta_{\cl}(f)}
+&\;\le\; \mathcal{G}_{\SNR}^2 = \int_{f_{\min}}^{f_{\ISCO}} w_0(f)\,\frac{1 + \eta_{\cl}(f)}{\kappa_{\sq}(f) + \eta_{\cl}(f)}\,df \\
+&\;\le\; \sup_{f\in[f_{\min},f_{\ISCO}]}\frac{1 + \eta_{\cl}(f)}{\kappa_{\sq}(f) + \eta_{\cl}(f)},
+\end{aligned}
+\end{equation}
+where \leavevmode\phantomsection\label{nt:w0f}$w_0(f) := I_7[S_h^{\cl}+S_h^{q,0}]^{-1} f^{-7/3}\bigl(S_h^{\cl}(f)+S_h^{q,0}(f)\bigr)^{-1}$ is the normalized unsqueezed inspiral sensitivity weight ($\int w_0\,df = 1$).
+\item \emph{(Monotonicity in classical noise and quantum-limited scaling)} At every frequency $f$ where squeezing improves quantum sensitivity ($\kappa_{\sq}(f) < 1$), the integrand $\frac{1+\eta_{\cl}(f)}{\kappa_{\sq}(f)+\eta_{\cl}(f)}$ is strictly decreasing in $\eta_{\cl}(f) \ge 0$ and bounded above by $\kappa_{\sq}(f)^{-1}$; globally across any band (including frequencies where $\kappa_{\sq}(f) \ge 1$), $\frac{1+\eta_{\cl}(f)}{\kappa_{\sq}(f)+\eta_{\cl}(f)} \le \max\bigl(1, \kappa_{\sq}(f)^{-1}\bigr)$, implying $\mathcal{G}_V \le \bigl(\sup_f \max(1, \kappa_{\sq}(f)^{-1})\bigr)^{3/2}$ (reducing to $\bigl(\sup_f \kappa_{\sq}(f)^{-1}\bigr)^{3/2}$ whenever $\kappa_{\sq}(f) < 1$ across $[f_{\min}, f_{\ISCO}]$). In the broadband quantum-dominated limit ($\eta_{\cl} \to 0$, $\kappa_{\sq} \equiv V_{\mathrm{eff}}$), the detection-volume gain converges to the exact power law $\mathcal{G}_V = V_{\mathrm{eff}}^{-3/2}$ ($2.82\times$ at $3\,\mathrm{dB}$, $7.94\times$ at $6\,\mathrm{dB}$, and $31.62\times$ at $10\,\mathrm{dB}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Factoring out $S_h^{\cl}(f) + S_h^{q,0}(f) = S_h^{q,0}(f)[1+\eta_{\cl}(f)]$ inside the squeezed integral gives
+\[
+\frac{1}{S_h^{\cl}(f) + S_h^{q,\FDS}(f)} = \frac{1}{S_h^{\cl}(f) + S_h^{q,0}(f)}\cdot\frac{1 + \eta_{\cl}(f)}{\kappa_{\sq}(f) + \eta_{\cl}(f)}.
+\]
+Multiplying by $f^{-7/3}$, integrating over $[f_{\min}, f_{\ISCO}]$, and dividing by $I_7[S_h^{\cl}+S_h^{q,0}]$ yields the probability-weighted average in~\eqref{eq:snr_bounds}. Since $w_0(f) > 0$ and $\int w_0(f)\,df = 1$, the integral lies between the infimum and supremum of its integrand.
+
+(2)~Differentiating $g(\eta) = \frac{1+\eta}{\kappa+\eta}$ gives $g'(\eta) = \frac{\kappa - 1}{(\kappa+\eta)^2} < 0$ for $\kappa < 1$, proving monotonic attenuation by classical thermal and seismic noise and maximizing at $\eta_{\cl}=0$ where $g(0) = \kappa_{\sq}^{-1}$. Taking the $3/2$ power gives $\mathcal{G}_V = (\mathcal{G}_{\SNR}^2)^{3/2} \to V_{\mathrm{eff}}^{-3/2}$.
+\end{proof}
+
+Applying Theorems~\ref{thm:symplectic}--\ref{thm:astrophysical} to calibrated models of real and planned detectors (\Cref{tab:detectors} and \Cref{fig:o4_budgets,fig:et_ce,fig:bns_gains}) demonstrates the decisive role of filter-cavity FDS. In aLIGO O4 ($370\,\mathrm{kW}$, $298\,\mathrm{m}$ filter cavity, $12\,\mathrm{dB}$ injected squeezing, $\Lambda_{\mathrm{in}}=8\%$, $\Lambda_{\mathrm{out}}=14\%$, $\Lambda_{\rt}=60\,\mathrm{ppm}$, $\sigma_\phi=30\,\mathrm{mrad}$ \cite{Ganapathy23O4,Jia24Science}), frequency-independent phase squeezing actually \emph{reduces} the BNS ($1.4+1.4\,M_\odot$) SenseMon range from $146.0\,\mathrm{Mpc}$ to $136.7\,\mathrm{Mpc}$ because amplified radiation-pressure noise dominates below $50\,\mathrm{Hz}$, whereas the $298\,\mathrm{m}$ filter cavity raises the range to $174.6\,\mathrm{Mpc}$ ($1.71\times$ detection-volume gain) while achieving $5.68\,\mathrm{dB}$ quantum noise reduction at $1\,\mathrm{kHz}$ and $4.47\,\mathrm{dB}$ at $f_{\SQL}=44.0\,\mathrm{Hz}$. In aLIGO A+ ($750\,\mathrm{kW}$), FDS expands BNS reach from $226.6$ to $351.0\,\mathrm{Mpc}$ ($3.72\times$ volume), while in the Einstein Telescope xylophone ($10\,\mathrm{km}$ LF + $300\,\mathrm{m}$ HF filter cavities, single L-equivalent pair) and Cosmic Explorer ($40\,\mathrm{km}$, $4\,\mathrm{km}$ filter cavity), FDS delivers $5.69\times$ and $4.92\times$ BNS volume gains, respectively \cite{Hild11ETD,Srivastava22CE,Branchesi23ET}.
+
+\begin{table}[tbp]
+\centering
+\caption{Evaluated quantum squeezing performance, BNS ($1.4+1.4\,M_\odot$, $f_{\ISCO}=1570\,\mathrm{Hz}$) orientation-averaged SenseMon ranges (Mpc), and BNS and BBH ($30+30\,M_\odot$, $f_{\ISCO}=73.3\,\mathrm{Hz}$) detection-volume gains from \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} across calibrated observatory models.}
+\label{tab:detectors}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Observatory model} & $f_{\SQL}\,(\mathrm{Hz})$ & $1\,\mathrm{kHz}$ (dB) & Unsq & FIS & FDS & $\mathcal{G}_V^{\mathrm{BNS}}$ & $\mathcal{G}_V^{\mathrm{BBH}}$ \\
+\midrule
+aLIGO O4 ($298\,\mathrm{m}$ FC) \cite{Ganapathy23O4} & $44.0$ & $5.68$ & $146.0$ & $136.7$ & $174.6$ & $1.71\times$ & $1.42\times$ \\
+aLIGO A+ ($298\,\mathrm{m}$ FC) \cite{Cahillane22} & $62.4$ & $7.77$ & $226.6$ & $215.1$ & $351.0$ & $3.72\times$ & $3.69\times$ \\
+Adv.\ Virgo O4 ($285\,\mathrm{m}$ FC) \cite{Acernese23VirgoFDS} & $31.3$ & $5.01$ & $78.3$ & $81.8$ & $89.7$ & $1.50\times$ & $1.20\times$ \\
+ET xylophone (1 pair) \cite{Hild11ETD,Branchesi23ET} & $10.1/33.7$ & --- & $924.6$ & $1274.1$ & $1650.2$ & $5.69\times$ & $3.16\times$ \\
+Cosmic Explorer ($40\,\mathrm{km}$) \cite{Srivastava22CE} & $10.0$ & $8.58$ & $2180.5$ & $3548.7$ & $3708.0$ & $4.92\times$ & $3.61\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_aligo_o4_virgo_noise_budgets.pdf}
+\caption{Calibrated total strain noise budgets for second-generation FDS observatories (\Cref{thm:astrophysical}). (a)~aLIGO O4 ($370\,\mathrm{kW}$, $298\,\mathrm{m}$ FC) showing low-frequency FIS radiation-pressure degradation cured by real FDS. (b)~Advanced Virgo O4 ($130\,\mathrm{kW}$, $285\,\mathrm{m}$ FC).}
+\label{fig:o4_budgets}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_et_ce_nextgen_sensitivity.pdf}
+\caption{Third-generation observatory quantum-plus-classical sensitivity curves (\Cref{thm:astrophysical}). (a)~Einstein Telescope xylophone combining cryogenic ET-LF ($10\,\mathrm{km}$ FC) and high-power ET-HF ($300\,\mathrm{m}$ FC). (b)~Cosmic Explorer $40\,\mathrm{km}$ with $4\,\mathrm{km}$ filter cavity.}
+\label{fig:et_ce}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_bns_bbh_range_volume_gains.pdf}
+\caption{Inspiral volume-gain attenuation law and observatory BNS reach (\Cref{thm:astrophysical}). (a)~Exact detection-volume gain $\mathcal{G}_V = [(1+\eta_{\cl})/(\kappa_{\sq}+\eta_{\cl})]^{3/2}$ across classical-noise ratios $\eta_{\cl}\in[0, 1.5]$. (b)~BNS ($1.4+1.4\,M_\odot$) SenseMon range comparison (unsqueezed, FIS, real FDS) across all five observatory configurations in \Cref{tab:detectors}.}
+\label{fig:bns_gains}
+\end{figure}
+
+\section{Companion Numerical Verification}\label{sec:numerics}
+
+All proofs in \Cref{sec:symplectic,sec:loss,sec:filter,sec:spring,sec:astro} are purely analytical and do not depend on numerical computation. The self-contained companion script \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} executes in a few seconds and verifies every closed-form identity in $80$-digit working-precision \texttt{python-flint} ARB ball arithmetic (strict ball upper bounds $< 10^{-68}$, typically $10^{-81}$--$10^{-76}$) alongside independent double-precision Nelder--Mead/Brent optimizations, Gaussian quadrature, companion-matrix eigenvalue sweeps, and all eight Theorem~\ref{thm:astrophysical} BNS/BBH envelope checks, producing \texttt{data/\allowbreak verification\_\allowbreak summary.json} and Figures~\ref{fig:symp_regimes}--\ref{fig:roadmap} (\Cref{tab:verification}).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of companion ARB and numerical verification checks from \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}.}
+\label{tab:verification}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Verification target & Measured ARB ball upper bound / numerical error \\
+\midrule
+Symplectic noise law, constant-angle FIS floor, \& FDS band (\Cref{thm:symplectic}) & ARB squeezed-noise law $1.40\times 10^{-77}$, FIS min $7.79\times 10^{-78}$, FDS band $2.89\times 10^{-78}$; float64 FIS opt $3.44\times 10^{-15}$ \\
+Phase-jitter turnover, FDS loss floor, \& loss-regularized VR (\Cref{thm:loss_jitter}) & ARB jitter opt $5.32\times 10^{-76}$, FDS floor $2.79\times 10^{-79}$, VR floor $4.80\times 10^{-79}$; quad $2.22\times 10^{-16}$, 2D opt $2.78\times 10^{-17}$ \\
+Filter-cavity matching, AM--GM peak, 3-term dephasing, \& worse-sideband floor (\Cref{thm:filter_cavity}) & ARB lossless $2.76\times 10^{-76}$, AM--GM $1.61\times 10^{-81}$, 3-term $4.02\times 10^{-78}$, worse-sideband $1.49\times 10^{-79}$, $L_f^{\min}$ $9.12\times 10^{-81}$ \\
+Detuned SR $D_c$ cancellation, $\Sp(2,\R)$, Hopf crossing, \& dual-dip laws (\Cref{thm:optical_spring}) & ARB $D_c$ cancel $3.26\times 10^{-77}$, $\Sp(2,\R)$ $4.87\times 10^{-77}$, Hopf $2.45\times 10^{-80}$, $\Omega_1/\Omega_\pm$ $9.27\times 10^{-69}$; float64 Hopf eig $2.31\times 10^{-16}$ \\
+Inspiral SNR/volume-gain bounds across aLIGO O4, A+, Virgo O4, and CE (\Cref{thm:astrophysical}) & All $8/8$ pointwise BNS \& BBH envelope bounds satisfied across the four single-interferometer models (ET xylophone evaluated in \Cref{tab:detectors}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_unified_quantum_metrology_roadmap.pdf}
+\caption{Unified loss-limited roadmap and verification summary. (a)~Minimum sub-SQL ratio versus total optical loss comparing fixed-readout FDS~\eqref{eq:fds_loss_floor} against loss-regularized variational readout~\eqref{eq:vr_global_floor} at $12\,\mathrm{dB}$ injected squeezing and $\sigma_\phi=15\,\mathrm{mrad}$. (b)~Verified accuracy $-\log_{10}(\mathrm{error})$ across Theorems~\ref{thm:symplectic}--\ref{thm:optical_spring} ($68.0$--$78.8$ ARB digits and $15.6$-digit double-precision checks; all $8/8$ \Cref{thm:astrophysical} observatory envelope checks pass in \Cref{tab:verification}).}
+\label{fig:roadmap}
+\end{figure}
+
+\section{Open Problems}\label{sec:open}
+
+Four concrete mathematical problems remain open beyond the five theorems proved here:
+\begin{enumerate}
+\item \emph{Multi-cavity worse-sideband optimality for detuned RSE interferometers.} \Cref{thm:filter_cavity} establishes the exact worse-sideband floor $1-\min(\rho_+^2,\rho_-^2)$ for a single filter cavity matched to a tuned interferometer. Extending this exact minimax optimization to cascades of $N \ge 2$ lossy filter cavities matched to detuned SR interferometers~\cite{Khalili10,Kwee14FC} with explicit optimal cavity-length allocation remains open.
+\item \emph{Exact non-Gaussian phase-noise and mode-mismatch metrology bounds.} \Cref{thm:loss_jitter} assumes stationary Gaussian phase jitter $\delta\phi \sim \mathcal{N}(0,\sigma_\phi^2)$ and scalar optical losses. Proving sharp closed-form lower bounds on $S_h(\Omega)$ under joint higher-order spatial mode mismatch and non-Gaussian control-loop phase fluctuations \cite{McCuller21Loss,Miao19Loss} remains open.
+\item \emph{Global Bode--Kramers--Kronig area bounds for stabilized optical springs.} \Cref{thm:optical_spring} determines the exact Routh--Hurwitz stabilization threshold and zero-squeezing coupled-resonance dips. Deriving the sharp closed-form upper bound on the integrated logarithmic sub-SQL area $\int_0^\infty \max\bigl(0, -\ln[S_h^{\SR}(\Omega)/S_h^{\SQL}(\Omega)]\bigr)\,d\Omega$ subject to Hurwitz stability~\eqref{eq:routh_hurwitz} and fixed intracavity power remains open \cite{Miao17SQL}.
+\item \emph{Joint quantum-optical and waveform-parameter Cram\'er--Rao optimization.} \Cref{thm:astrophysical} bounds the detection SNR gain for fixed inspiral templates. Solving the functional calculus-of-variations problem for the optimal frequency-dependent filter-cavity detuning and homodyne angle that minimize marginalized Fisher errors on binary tidal deformability \leavevmode\phantomsection\label{nt:LamTidal}$\tilde{\Lambda}$ and post-merger ringdown frequencies under realistic coating thermal noise \cite{CutlerFlanagan94,Srivastava22CE} remains open.
+\end{enumerate}
+
+\section*{Code and Data Availability}
+{\sloppy
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the $80$-digit ARB and numerical verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable numerical outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/quantum-metrology-squeezed-gw-interferometers}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. Observatory parameters are drawn from the cited peer-reviewed publications; the proofs are purely analytical and do not depend on numerical computation.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+{\sloppy
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, December 2026) drafted the proofs of \Cref{thm:symplectic,thm:loss_jitter,thm:filter_cavity,thm:optical_spring,thm:astrophysical}, verified the $58$ external bibliographic records via live Crossref DOI queries (alongside the $3$ Math Brain and Brain Framework references), wrote and executed the $80$-digit \texttt{python-flint} ARB and numerical verification script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) producing all twelve figures, and prepared the LaTeX manuscript and linked notation table. Independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, December 2026) conducted non-author cold audits of the manuscript's theorems, derivations, wording, and figures, compared the external bibliographic records with Crossref, and executed the companion script, which reproduces the recorded values. No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+\par}
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Caves81} C. M. Caves, Quantum-mechanical noise in an interferometer, \emph{Physical Review D} \textbf{23} (1981), 1693--1708, \texttt{doi:10.1103/physrevd.23.1693}.
+
+\bibitem{CavesSchumaker85} C. M. Caves and B. L. Schumaker, New formalism for two-photon quantum optics. I. Quadrature phases and squeezed states, \emph{Physical Review A} \textbf{31} (1985), 3068--3092, \texttt{doi:10.1103/physreva.31.3068}.
+
+\bibitem{SchumakerCaves85} B. L. Schumaker and C. M. Caves, New formalism for two-photon quantum optics. II. Mathematical foundation and compact notation, \emph{Physical Review A} \textbf{31} (1985), 3093--3111, \texttt{doi:10.1103/physreva.31.3093}.
+
+\bibitem{JaekelReynaud90} M. T. Jaekel and S. Reynaud, Quantum Limits in Interferometric Measurements, \emph{Europhysics Letters} \textbf{13} (1990), 301--306, \texttt{doi:10.1209/0295-5075/13/4/003}.
+
+\bibitem{PaceCollettWalls93} A. F. Pace, M. J. Collett, and D. F. Walls, Quantum limits in interferometric detection of gravitational radiation, \emph{Physical Review A} \textbf{47} (1993), 3173--3189, \texttt{doi:10.1103/physreva.47.3173}.
+
+\bibitem{FinnChernoff93} L. S. Finn and D. F. Chernoff, Observing binary inspiral in gravitational radiation: One interferometer, \emph{Physical Review D} \textbf{47} (1993), 2198--2219, \texttt{doi:10.1103/physrevd.47.2198}.
+
+\bibitem{BraunsteinCaves94} S. L. Braunstein and C. M. Caves, Statistical distance and the geometry of quantum states, \emph{Physical Review Letters} \textbf{72} (1994), 3439--3443, \texttt{doi:10.1103/physrevlett.72.3439}.
+
+\bibitem{CutlerFlanagan94} C. Cutler and \'E. E. Flanagan, Gravitational waves from merging compact binaries: How accurately can one extract the binary's parameters from the inspiral waveform?, \emph{Physical Review D} \textbf{49} (1994), 2658--2697, \texttt{doi:10.1103/physrevd.49.2658}.
+
+\bibitem{BraginskyKhalili96} V. B. Braginsky and F. Ya. Khalili, Quantum nondemolition measurements: the route from toys to tools, \emph{Reviews of Modern Physics} \textbf{68} (1996), 1--11, \texttt{doi:10.1103/revmodphys.68.1}.
+
+\bibitem{BraginskyGorodetskyKhalili00} V. B. Braginsky, M. L. Gorodetsky, F. Ya. Khalili, and K. S. Thorne, Dual-resonator speed meter for a free test mass, \emph{Physical Review D} \textbf{61} (2000), 044002, \texttt{doi:10.1103/physrevd.61.044002}.
+
+\bibitem{BuonannoChen01} A. Buonanno and Y. Chen, Quantum noise in second generation, signal-recycled laser interferometric gravitational-wave detectors, \emph{Physical Review D} \textbf{64} (2001), 042006, \texttt{doi:10.1103/physrevd.64.042006}.
+
+\bibitem{Kimble02} H. J. Kimble, Y. Levin, A. B. Matsko, K. S. Thorne, and S. P. Vyatchanin, Conversion of conventional gravitational-wave interferometers into quantum nondemolition interferometers by modifying their input and/or output optics, \emph{Physical Review D} \textbf{65} (2001), 022002, \texttt{doi:10.1103/physrevd.65.022002}.
+
+\bibitem{BuonannoChen02} A. Buonanno and Y. Chen, Signal recycled laser-interferometer gravitational-wave detectors as optical springs, \emph{Physical Review D} \textbf{65} (2002), 042001, \texttt{doi:10.1103/physrevd.65.042001}.
+
+\bibitem{BuonannoChen03} A. Buonanno and Y. Chen, Scaling law in signal recycled laser-interferometer gravitational-wave detectors, \emph{Physical Review D} \textbf{67} (2003), 062002, \texttt{doi:10.1103/physrevd.67.062002}.
+
+\bibitem{Harms03} J. Harms et al., Squeezed-input, optical-spring, signal-recycled gravitational-wave detectors, \emph{Physical Review D} \textbf{68} (2003), 042001, \texttt{doi:10.1103/physrevd.68.042001}.
+
+\bibitem{GiovannettiLloydMaccone04} V. Giovannetti, S. Lloyd, and L. Maccone, Quantum-Enhanced Measurements: Beating the Standard Quantum Limit, \emph{Science} \textbf{306} (2004), 1330--1336, \texttt{doi:10.1126/science.1104149}.
+
+\bibitem{Corbitt06} T. Corbitt, D. Ottaway, E. Innerhofer, J. Pelc, and N. Mavalvala, Measurement of radiation-pressure-induced optomechanical dynamics in a suspended Fabry-Perot cavity, \emph{Physical Review A} \textbf{74} (2006), 021802, \texttt{doi:10.1103/physreva.74.021802}.
+
+\bibitem{Corbitt07} T. Corbitt et al., An All-Optical Trap for a Gram-Scale Mirror, \emph{Physical Review Letters} \textbf{98} (2007), 150802, \texttt{doi:10.1103/physrevlett.98.150802}.
+
+\bibitem{Paris09} M. G. A. Paris, Quantum Estimation for Quantum Technology, \emph{International Journal of Quantum Information} \textbf{07} (2009), 125--137, \texttt{doi:10.1142/s0219749909004839}.
+
+\bibitem{Khalili10} F. Ya. Khalili, Optimal configurations of filter cavity in future gravitational-wave detectors, \emph{Physical Review D} \textbf{81} (2010), 122002, \texttt{doi:10.1103/physrevd.81.122002}.
+
+\bibitem{Punturo10ET} M. Punturo et al., The Einstein Telescope: a third-generation gravitational wave observatory, \emph{Classical and Quantum Gravity} \textbf{27} (2010), 194002, \texttt{doi:10.1088/0264-9381/27/19/194002}.
+
+\bibitem{Hild11ETD} S. Hild et al., Sensitivity studies for third-generation gravitational wave observatories, \emph{Classical and Quantum Gravity} \textbf{28} (2011), 094013, \texttt{doi:10.1088/0264-9381/28/9/094013}.
+
+\bibitem{Escher11} B. M. Escher, R. L. de Matos Filho, and L. Davidovich, General framework for estimating the ultimate precision limit in noisy quantum-enhanced metrology, \emph{Nature Physics} \textbf{7} (2011), 406--411, \texttt{doi:10.1038/nphys1958}.
+
+\bibitem{GiovannettiLloydMaccone11} V. Giovannetti, S. Lloyd, and L. Maccone, Advances in quantum metrology, \emph{Nature Photonics} \textbf{5} (2011), 222--229, \texttt{doi:10.1038/nphoton.2011.35}.
+
+\bibitem{TsangWisemanCaves11} M. Tsang, H. M. Wiseman, and C. M. Caves, Fundamental Quantum Limit to Waveform Estimation, \emph{Physical Review Letters} \textbf{106} (2011), 090401, \texttt{doi:10.1103/physrevlett.106.090401}.
+
+\bibitem{Mehmet11} M. Mehmet, S. Ast, T. Eberle, S. Steinlechner, H. Vahlbruch, and R. Schnabel, Squeezed light at 1550 nm with a quantum noise reduction of 12.3 dB, \emph{Optics Express} \textbf{19} (2011), 25763, \texttt{doi:10.1364/oe.19.025763}.
+
+\bibitem{DanilishinKhalili12} S. L. Danilishin and F. Ya. Khalili, Quantum Measurement Theory in Gravitational-Wave Detectors, \emph{Living Reviews in Relativity} \textbf{15} (2012), 5, \texttt{doi:10.12942/lrr-2012-5}.
+
+\bibitem{Demkowicz12} R. Demkowicz-Dobrza\'nski, J. Ko\l{}ody\'nski, and M. Gu\c{t}\u{a}, The elusive Heisenberg limit in quantum-enhanced metrology, \emph{Nature Communications} \textbf{3} (2012), 1063, \texttt{doi:10.1038/ncomms2067}.
+
+\bibitem{Aasi13LIGO} J. Aasi et al., Enhanced sensitivity of the LIGO gravitational wave detector by using squeezed states of light, \emph{Nature Photonics} \textbf{7} (2013), 613--619, \texttt{doi:10.1038/nphoton.2013.177}.
+
+\bibitem{Grote13GEO} H. Grote, K. Danzmann, K. L. Dooley, R. Schnabel, J. Slutsky, and H. Vahlbruch, First Long-Term Application of Squeezed States of Light in a Gravitational-Wave Observatory, \emph{Physical Review Letters} \textbf{110} (2013), 181101, \texttt{doi:10.1103/physrevlett.110.181101}.
+
+\bibitem{Evans13FC} M. Evans, L. Barsotti, P. Kwee, J. Harms, and H. Miao, Realistic filter cavities for advanced gravitational wave detectors, \emph{Physical Review D} \textbf{88} (2013), 022002, \texttt{doi:10.1103/physrevd.88.022002}.
+
+\bibitem{Kwee14FC} P. Kwee, J. Miller, T. Isogai, L. Barsotti, and M. Evans, Decoherence and degradation of squeezed states in quantum filter cavities, \emph{Physical Review D} \textbf{90} (2014), 062006, \texttt{doi:10.1103/physrevd.90.062006}.
+
+\bibitem{Oelker14} E. Oelker, L. Barsotti, S. Dwyer, D. Sigg, and N. Mavalvala, Squeezed light for advanced gravitational wave detectors and beyond, \emph{Optics Express} \textbf{22} (2014), 21106, \texttt{doi:10.1364/oe.22.021106}.
+
+\bibitem{Oelker16} E. Oelker et al., Audio-Band Frequency-Dependent Squeezing for Gravitational-Wave Detectors, \emph{Physical Review Letters} \textbf{116} (2016), 041102, \texttt{doi:10.1103/physrevlett.116.041102}.
+
+\bibitem{Vahlbruch16} H. Vahlbruch, M. Mehmet, K. Danzmann, and R. Schnabel, Detection of 15 dB Squeezed States of Light and their Application for the Absolute Calibration of Photoelectric Quantum Efficiency, \emph{Physical Review Letters} \textbf{117} (2016), 110801, \texttt{doi:10.1103/physrevlett.117.110801}.
+
+\bibitem{Abbott16GW150914} B. P. Abbott et al., Observation of Gravitational Waves from a Binary Black Hole Merger, \emph{Physical Review Letters} \textbf{116} (2016), 061102, \texttt{doi:10.1103/physrevlett.116.061102}.
+
+\bibitem{Abbott17GW170817} B. P. Abbott et al., GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral, \emph{Physical Review Letters} \textbf{119} (2017), 161101, \texttt{doi:10.1103/physrevlett.119.161101}.
+
+\bibitem{Miao17SQL} H. Miao, R. X. Adhikari, Y. Ma, B. Pang, and Y. Chen, Towards the Fundamental Quantum Limit of Linear Measurements of Classical Signals, \emph{Physical Review Letters} \textbf{119} (2017), 050801, \texttt{doi:10.1103/physrevlett.119.050801}.
+
+\bibitem{Schnabel17} R. Schnabel, Squeezed states of light and their applications in laser interferometers, \emph{Physics Reports} \textbf{684} (2017), 1--51, \texttt{doi:10.1016/j.physrep.2017.04.001}.
+
+\bibitem{Ma17EPR} Y. Ma et al., Proposal for gravitational-wave detection beyond the standard quantum limit through EPR entanglement, \emph{Nature Physics} \textbf{13} (2017), 776--780, \texttt{doi:10.1038/nphys4118}.
+
+\bibitem{Danilishin19LRR} S. L. Danilishin, F. Ya. Khalili, and H. Miao, Advanced quantum techniques for future gravitational-wave detectors, \emph{Living Reviews in Relativity} \textbf{22} (2019), 2, \texttt{doi:10.1007/s41114-019-0018-y}.
+
+\bibitem{Miao19Loss} H. Miao, N. D. Smith, and M. Evans, Quantum Limit for Laser Interferometric Gravitational-Wave Detectors from Optical Dissipation, \emph{Physical Review X} \textbf{9} (2019), 011053, \texttt{doi:10.1103/physrevx.9.011053}.
+
+\bibitem{Tse19O3} M. Tse et al., Quantum-Enhanced Advanced LIGO Detectors in the Era of Gravitational-Wave Astronomy, \emph{Physical Review Letters} \textbf{123} (2019), 231107, \texttt{doi:10.1103/physrevlett.123.231107}.
+
+\bibitem{Acernese19Virgo} F. Acernese et al., Increasing the Astrophysical Reach of the Advanced Virgo Detector via the Application of Squeezed Vacuum States of Light, \emph{Physical Review Letters} \textbf{123} (2019), 231108, \texttt{doi:10.1103/physrevlett.123.231108}.
+
+\bibitem{Buikema20O3} A. Buikema et al., Sensitivity and performance of the Advanced LIGO detectors in the third observing run, \emph{Physical Review D} \textbf{102} (2020), 062003, \texttt{doi:10.1103/physrevd.102.062003}.
+
+\bibitem{McCuller20FDS} L. McCuller et al., Frequency-Dependent Squeezing for Advanced LIGO, \emph{Physical Review Letters} \textbf{124} (2020), 171102, \texttt{doi:10.1103/physrevlett.124.171102}.
+
+\bibitem{Yu20Nature} H. Yu et al., Quantum correlations between light and the kilogram-mass mirrors of LIGO, \emph{Nature} \textbf{583} (2020), 43--47, \texttt{doi:10.1038/s41586-020-2420-8}.
+
+\bibitem{Zhao20FDS} Y. Zhao et al., Frequency-Dependent Squeezed Vacuum Source for Broadband Quantum Noise Reduction in Advanced Gravitational-Wave Detectors, \emph{Physical Review Letters} \textbf{124} (2020), 171101, \texttt{doi:10.1103/physrevlett.124.171101}.
+
+\bibitem{Chen21Horizon} H. Chen, D. E. Holz, J. Miller, M. Evans, S. Vitale, and J. Creighton, Distance measures in gravitational-wave astrophysics and cosmology, \emph{Classical and Quantum Gravity} \textbf{38} (2021), 055010, \texttt{doi:10.1088/1361-6382/abd594}.
+
+\bibitem{Lough21GEO} J. Lough et al., First Demonstration of 6 dB Quantum Noise Reduction in a Kilometer Scale Gravitational Wave Observatory, \emph{Physical Review Letters} \textbf{126} (2021), 041102, \texttt{doi:10.1103/physrevlett.126.041102}.
+
+\bibitem{Whittle21} C. Whittle et al., Approaching the motional ground state of a 10-kg object, \emph{Science} \textbf{372} (2021), 1333--1336, \texttt{doi:10.1126/science.abh2634}.
+
+\bibitem{McCuller21Loss} L. McCuller et al., LIGO's quantum response to squeezed states, \emph{Physical Review D} \textbf{104} (2021), 062006, \texttt{doi:10.1103/physrevd.104.062006}.
+
+\bibitem{Cahillane22} C. Cahillane and G. Mansell, Review of the Advanced LIGO Gravitational Wave Observatories Leading to Observing Run Four, \emph{Galaxies} \textbf{10} (2022), 36, \texttt{doi:10.3390/galaxies10010036}.
+
+\bibitem{Srivastava22CE} V. Srivastava et al., Science-driven Tunable Design of Cosmic Explorer Detectors, \emph{The Astrophysical Journal} \textbf{931} (2022), 22, \texttt{doi:10.3847/1538-4357/ac5f04}.
+
+\bibitem{Ganapathy23O4} D. Ganapathy et al., Broadband Quantum Enhancement of the LIGO Detectors with Frequency-Dependent Squeezing, \emph{Physical Review X} \textbf{13} (2023), 041021, \texttt{doi:10.1103/physrevx.13.041021}.
+
+\bibitem{Acernese23VirgoFDS} F. Acernese et al., Frequency-Dependent Squeezed Vacuum Source for the Advanced Virgo Gravitational-Wave Detector, \emph{Physical Review Letters} \textbf{131} (2023), 041403, \texttt{doi:10.1103/physrevlett.131.041403}.
+
+\bibitem{Branchesi23ET} M. Branchesi et al., Science with the Einstein Telescope: a comparison of different designs, \emph{Journal of Cosmology and Astroparticle Physics} \textbf{2023} (2023), 068, \texttt{doi:10.1088/1475-7516/2023/07/068}.
+
+\bibitem{Jia24Science} W. Jia et al., Squeezing the quantum noise of a gravitational-wave detector below the standard quantum limit, \emph{Science} \textbf{385} (2024), 1318--1321, \texttt{doi:10.1126/science.ado8069}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/math-brain-public}}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \mbox{\url{https://doi.org/10.5281/zenodo.24156239}}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/brain-framework-public}}.
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.42\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.14\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$L$ & Interferometer arm length ($L > 0$) & \cref{sec:setup} & \hyperref[nt:Larm]{p.~\pageref*{nt:Larm}} \\[3pt]
+$m$ & Individual suspended test-mass mass ($m > 0$) & \cref{sec:setup} & \hyperref[nt:mass]{p.~\pageref*{nt:mass}} \\[3pt]
+$\mu_{\red}$ & Differential-mode reduced mass $m/4$ & \cref{sec:setup} & \hyperref[nt:mred]{p.~\pageref*{nt:mred}} \\[3pt]
+$P_{\arm}$ & Circulating optical power in each arm cavity & \cref{sec:setup} & \hyperref[nt:Parm]{p.~\pageref*{nt:Parm}} \\[3pt]
+$\omega_0$ & Carrier laser angular optical frequency $2\pi c/\lambda_0$ & \cref{sec:setup} & \hyperref[nt:om0]{p.~\pageref*{nt:om0}} \\[3pt]
+$\lambda_0$ & Carrier laser optical wavelength & \cref{sec:setup} & \hyperref[nt:lam0]{p.~\pageref*{nt:lam0}} \\[3pt]
+$\gamma$ & Tuned coupled-cavity half-bandwidth ($2\pi f_p$) & \cref{sec:setup} & \hyperref[nt:gam]{p.~\pageref*{nt:gam}} \\[3pt]
+$f_p$ & Coupled-cavity pole frequency $\gamma/(2\pi)$ & \cref{sec:setup} & \hyperref[nt:gam]{p.~\pageref*{nt:gam}} \\[3pt]
+$\Omega$ & Audio sideband angular frequency $2\pi f > 0$ & \cref{sec:setup} & \hyperref[nt:Om]{p.~\pageref*{nt:Om}} \\[3pt]
+$\mathbf{a}(\Omega)$ & Input two-photon quadrature vector $(a_1, a_2)^\top$ & \cref{sec:setup} & \hyperref[nt:avec]{p.~\pageref*{nt:avec}} \\[3pt]
+$a_+$ & Upper optical sideband annihilation operator $a(\omega_0+\Omega)$ & \cref{sec:setup} & \hyperref[nt:ap]{p.~\pageref*{nt:ap}} \\[3pt]
+$a_-^\dagger$ & Lower optical sideband creation operator $a^\dagger(\omega_0-\Omega)$ & \cref{sec:setup} & \hyperref[nt:am]{p.~\pageref*{nt:am}} \\[3pt]
+$\mathbf{U}$ & Unitary sideband-to-quadrature transformation matrix & \cref{sec:setup} & \hyperref[eq:U_twophoton]{Eq.~(\ref*{eq:U_twophoton})} \\[3pt]
+$\mathbf{J}$ & Standard $2\times 2$ symplectic form $\bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ & \cref{sec:setup} & \hyperref[eq:U_twophoton]{Eq.~(\ref*{eq:U_twophoton})} \\[3pt]
+$S_h^{\SQL}(\Omega)$ & Free-mass single-sided strain SQL PSD $8\hbar/(m L^2\Omega^2)$ & \cref{sec:setup} & \hyperref[eq:Sh_SQL]{Eq.~(\ref*{eq:Sh_SQL})} \\[3pt]
+$h_{\SQL}(\Omega)$ & Free-mass strain SQL ASD $\sqrt{S_h^{\SQL}(\Omega)}$ & \cref{sec:setup} & \hyperref[eq:Sh_SQL]{Eq.~(\ref*{eq:Sh_SQL})} \\[3pt]
+$\Theta$ & Optomechanical coupling parameter $16\omega_0 P_{\arm}/(m L c)$ & \cref{sec:setup} & \hyperref[nt:Theta]{p.~\pageref*{nt:Theta}} \\[3pt]
+$\Omega_0$ & Low-frequency SQL angular scale $\sqrt{\Theta/\gamma}$ & \cref{sec:setup} & \hyperref[nt:Omzero]{p.~\pageref*{nt:Omzero}} \\[3pt]
+$\mathcal{K}(\Omega)$ & Dimensionless Kimble optomechanical coupling factor & \cref{sec:setup} & \hyperref[eq:Kimble_K]{Eq.~(\ref*{eq:Kimble_K})} \\[3pt]
+$\Omega_{\SQL}$ & Exact SQL crossing angular frequency ($\mathcal{K}(\Omega_{\SQL})=1$) & \cref{sec:setup} & \hyperref[nt:OmSQL]{p.~\pageref*{nt:OmSQL}} \\[3pt]
+$\mathbf{b}(\Omega)$ & Output dark-port two-photon quadrature vector & \cref{sec:symplectic} & \hyperref[nt:bvec]{p.~\pageref*{nt:bvec}} \\[3pt]
+$\mathbf{M}(\Omega)$ & Tuned-interferometer $\Sp(2,\R)$ transfer matrix & \cref{sec:symplectic} & \hyperref[eq:io_tuned]{Eq.~(\ref*{eq:io_tuned})} \\[3pt]
+$\beta(\Omega)$ & Cavity sideband phase shift $\arctan(\Omega/\gamma)$ & \cref{sec:symplectic} & \hyperref[nt:beta]{p.~\pageref*{nt:beta}} \\[3pt]
+$h(\Omega)$ & Gravitational-wave strain amplitude in frequency domain & \cref{sec:symplectic} & \hyperref[nt:hstrain]{p.~\pageref*{nt:hstrain}} \\[3pt]
+$r$ & Input optical squeeze factor ($r \ge 0$) & \cref{sec:symplectic} & \hyperref[nt:rsq]{p.~\pageref*{nt:rsq}} \\[3pt]
+$\phi(\Omega)$ & Input squeezing quadrature angle & \cref{sec:symplectic} & \hyperref[nt:phisq]{p.~\pageref*{nt:phisq}} \\[3pt]
+$\mathbf{V}_{\mathrm{in}}$ & Pure squeezed-vacuum input covariance matrix & \cref{sec:symplectic} & \hyperref[eq:Vin_pure]{Eq.~(\ref*{eq:Vin_pure})} \\[3pt]
+$\mathbf{R}(\phi)$ & Two-dimensional quadrature rotation matrix & \cref{sec:symplectic} & \hyperref[eq:Vin_pure]{Eq.~(\ref*{eq:Vin_pure})} \\[3pt]
+$\zeta$ & Homodyne readout quadrature angle in $(0,\pi)$ & \cref{sec:symplectic} & \hyperref[nt:zeta]{p.~\pageref*{nt:zeta}} \\[3pt]
+$\mathbf{v}_\zeta$ & Homodyne readout unit vector $(\cos\zeta,\sin\zeta)^\top$ & \cref{sec:symplectic} & \hyperref[nt:zeta]{p.~\pageref*{nt:zeta}} \\[3pt]
+$S_h(\Omega)$ & Single-sided strain noise spectral density & \cref{sec:symplectic} & \hyperref[nt:Sh]{p.~\pageref*{nt:Sh}} \\[3pt]
+$\phi_{\opt}(\Omega;\zeta)$ & Optimal squeezing angle $\arctan(\mathcal{K}(\Omega)-\cot\zeta)$ & \cref{sec:symplectic} & \hyperref[nt:phiopt]{p.~\pageref*{nt:phiopt}} \\[3pt]
+$\mathcal{K}_\pm(r)$ & Upper and lower FDS sub-SQL coupling endpoints & \cref{sec:symplectic} & \hyperref[eq:fds_band]{Eq.~(\ref*{eq:fds_band})} \\[3pt]
+$S_h^{\QCRB}(\Omega)$ & Quantum Cram\'er--Rao waveform estimation bound & \cref{sec:symplectic} & \hyperref[eq:qcrb_sat]{Eq.~(\ref*{eq:qcrb_sat})} \\[3pt]
+$S_{\mathcal{F}\mathcal{F}}(\Omega)$ & Spectral density of radiation-pressure force times arm length $L$ & \cref{sec:symplectic} & \hyperref[nt:SFF]{p.~\pageref*{nt:SFF}} \\[3pt]
+$b_\zeta(\Omega)$ & Measured homodyne quadrature $\mathbf{v}_\zeta^\top\mathbf{b}(\Omega)$ & \cref{sec:symplectic} & \hyperref[nt:bzeta]{p.~\pageref*{nt:bzeta}} \\[3pt]
+$\mathcal{K}_*$ & Constant-angle FIS optimal Kimble coupling & \cref{sec:symplectic} & \hyperref[nt:Kstar]{p.~\pageref*{nt:Kstar}} \\[3pt]
+$\mathbf{u}$ & Back-propagated readout vector $\mathbf{M}^\top\mathbf{v}_\zeta$ in $\mathbf{u}^\top\mathbf{V}_{\mathrm{in}}\mathbf{u}$ & \cref{sec:symplectic} & \hyperref[nt:uvec]{p.~\pageref*{nt:uvec}} \\[3pt]
+$A_0$ & High-$\mathcal{K}$ radiation-pressure coefficient in FIS noise expansion & \cref{sec:symplectic} & \hyperref[nt:ABC0]{p.~\pageref*{nt:ABC0}} \\[3pt]
+$B_0$ & Low-$\mathcal{K}$ shot-noise coefficient in FIS noise expansion & \cref{sec:symplectic} & \hyperref[nt:ABC0]{p.~\pageref*{nt:ABC0}} \\[3pt]
+$C_0$ & Cross-correlation coefficient $\sinh 2r\sin 2\phi$ in FIS expansion & \cref{sec:symplectic} & \hyperref[nt:ABC0]{p.~\pageref*{nt:ABC0}} \\[3pt]
+$\delta\phi$ & Zero-mean Gaussian squeezing-angle phase jitter $\mathcal{N}(0,\sigma_\phi^2)$ & \cref{sec:loss} & \hyperref[nt:dphi]{p.~\pageref*{nt:dphi}} \\[3pt]
+$\mathbf{V}_{\mathrm{in}}^{\loss}$ & Injection-loss and phase-jitter averaged input covariance & \cref{sec:loss} & \hyperref[nt:Vinloss]{p.~\pageref*{nt:Vinloss}} \\[3pt]
+$\mathbf{b}_{\mathrm{det}}$ & Photodetected dark-port quadrature vector with readout loss & \cref{sec:loss} & \hyperref[nt:bdet]{p.~\pageref*{nt:bdet}} \\[3pt]
+$\mathbf{n}_{\mathrm{out}}$ & Uncorrelated readout-loss vacuum quadrature vector & \cref{sec:loss} & \hyperref[nt:bdet]{p.~\pageref*{nt:bdet}} \\[3pt]
+$\mathcal{K}_*^{\FDS}$ & Lossy FDS optimal Kimble coupling at $\zeta=\pi/2$ & \cref{sec:loss} & \hyperref[eq:fds_loss_floor]{Eq.~(\ref*{eq:fds_loss_floor})} \\[3pt]
+$\mathcal{K}_*^{\VR}$ & Loss-regularized variational-readout optimal coupling & \cref{sec:loss} & \hyperref[eq:vr_global_floor]{Eq.~(\ref*{eq:vr_global_floor})} \\[3pt]
+$Q(c)$ & Strictly convex homodyne-angle quadratic in $c=\cot\zeta$ & \cref{sec:loss} & \hyperref[nt:Qc]{p.~\pageref*{nt:Qc}} \\[3pt]
+$\Lambda_{\mathrm{in}}$ & Pre-interferometer optical injection loss in $[0,1)$ & \cref{sec:loss} & \hyperref[nt:Lamin]{p.~\pageref*{nt:Lamin}} \\[3pt]
+$\Lambda_{\mathrm{out}}$ & Post-interferometer readout and photodetection loss in $[0,1)$ & \cref{sec:loss} & \hyperref[nt:Lamout]{p.~\pageref*{nt:Lamout}} \\[3pt]
+$\Lambda_{\tot}$ & Total optical loss $1 - (1-\Lambda_{\mathrm{in}})(1-\Lambda_{\mathrm{out}})$ & \cref{sec:loss} & \hyperref[nt:Lamtot]{p.~\pageref*{nt:Lamtot}} \\[3pt]
+$\tilde{\Lambda}_{\mathrm{out}}$ & Effective readout-loss ratio $\Lambda_{\mathrm{out}}/(1-\Lambda_{\mathrm{out}})$ & \cref{sec:loss} & \hyperref[nt:Lamtilde]{p.~\pageref*{nt:Lamtilde}} \\[3pt]
+$\sigma_\phi$ & RMS Gaussian squeezing-angle phase jitter ($\sigma_\phi \ge 0$) & \cref{sec:loss} & \hyperref[nt:sigphi]{p.~\pageref*{nt:sigphi}} \\[3pt]
+$V_{\mathrm{eff}}$ & Phase-jittered lossy squeezed variance factor & \cref{sec:loss} & \hyperref[nt:Veff]{p.~\pageref*{nt:Veff}} \\[3pt]
+$r_*(\sigma_\phi)$ & Optimal finite injected squeeze factor under phase jitter & \cref{sec:loss} & \hyperref[nt:rstar]{p.~\pageref*{nt:rstar}} \\[3pt]
+$V_{\min}$ & Irreducible squeezed variance floor at $r=r_*(\sigma_\phi)$ & \cref{sec:loss} & \hyperref[eq:jitter_opt]{Eq.~(\ref*{eq:jitter_opt})} \\[3pt]
+$V_{\mathrm{in}}$ & Pre-interferometer lossy phase-averaged squeezed variance & \cref{sec:loss} & \hyperref[nt:Vin]{p.~\pageref*{nt:Vin}} \\[3pt]
+$c_*(\Omega)$ & Loss-regularized optimal homodyne cotangent $\cot\zeta_*(\Omega)$ & \cref{sec:loss} & \hyperref[nt:cstar]{p.~\pageref*{nt:cstar}} \\[3pt]
+$L_f$ & Optical filter-cavity length ($L_f > 0$) & \cref{sec:filter} & \hyperref[nt:Lf]{p.~\pageref*{nt:Lf}} \\[3pt]
+$\gamma_f$ & Filter-cavity input-coupler half-bandwidth & \cref{sec:filter} & \hyperref[nt:gamf]{p.~\pageref*{nt:gamf}} \\[3pt]
+$\Lambda_{\rt}$ & Filter-cavity round-trip optical power loss & \cref{sec:filter} & \hyperref[nt:Lamrt]{p.~\pageref*{nt:Lamrt}} \\[3pt]
+$\gamma_{\loss}$ & Filter-cavity internal loss half-bandwidth $c\Lambda_{\rt}/(4L_f)$ & \cref{sec:filter} & \hyperref[nt:gamloss]{p.~\pageref*{nt:gamloss}} \\[3pt]
+$\gamma_{\tot}$ & Filter-cavity total half-bandwidth $\gamma_f + \gamma_{\loss}$ & \cref{sec:filter} & \hyperref[nt:gamtot]{p.~\pageref*{nt:gamtot}} \\[3pt]
+$\Delta_f$ & Filter-cavity optical detuning $\omega_c - \omega_0$ & \cref{sec:filter} & \hyperref[nt:Deltaf]{p.~\pageref*{nt:Deltaf}} \\[3pt]
+$r_f(\Omega)$ & Filter-cavity complex single-sideband reflection amplitude & \cref{sec:filter} & \hyperref[eq:r_fc]{Eq.~(\ref*{eq:r_fc})} \\[3pt]
+$r_\pm$ & Upper and lower sideband filter reflections $r_f(\pm\Omega)$ & \cref{sec:filter} & \hyperref[eq:r_fc]{Eq.~(\ref*{eq:r_fc})} \\[3pt]
+$\rho_\pm(\Omega)$ & Filter-cavity sideband reflection magnitudes $|r_\pm|$ & \cref{sec:filter} & \hyperref[eq:r_fc]{Eq.~(\ref*{eq:r_fc})} \\[3pt]
+$\bar{R}(\Omega)$ & Mean filter-cavity power reflectivity $\frac{1}{2}(\rho_+^2+\rho_-^2)$ & \cref{sec:filter} & \hyperref[nt:Rbar]{p.~\pageref*{nt:Rbar}} \\[3pt]
+$\alpha_{\fc}(\Omega)$ & Filter-cavity quadrature rotation angle $\frac{1}{2}\arg(r_+ r_-)$ & \cref{sec:filter} & \hyperref[nt:alphafc]{p.~\pageref*{nt:alphafc}} \\[3pt]
+$\epsilon_f$ & Filter-cavity dimensionless loss ratio $\gamma_{\loss}/\gamma_f$ & \cref{sec:filter} & \hyperref[nt:epsf]{p.~\pageref*{nt:epsf}} \\[3pt]
+$\mathbf{R}_{\fc}(\Omega)$ & Filter-cavity two-photon quadrature reflection matrix & \cref{sec:filter} & \hyperref[nt:Vfc]{p.~\pageref*{nt:Vfc}} \\[3pt]
+$\mathbf{V}_{\fc}(\Omega)$ & Reflected filter-cavity output covariance matrix & \cref{sec:filter} & \hyperref[nt:Vfc]{p.~\pageref*{nt:Vfc}} \\[3pt]
+$\rho$ & Dimensionless SQL-to-bandwidth ratio $\Omega_0/\gamma$ & \cref{sec:filter} & \hyperref[nt:rho_rat]{p.~\pageref*{nt:rho_rat}} \\[3pt]
+$\Omega_*$ & Frequency of peak finite-bandwidth rotation error & \cref{sec:filter} & \hyperref[nt:Omstar]{p.~\pageref*{nt:Omstar}} \\[3pt]
+$V_{\fc}^{\alignedtag}$ & Aligned reflected filter-cavity quadrature variance & \cref{sec:filter} & \hyperref[nt:Vfcal]{p.~\pageref*{nt:Vfcal}} \\[3pt]
+$r_*^{\fc}(\Omega)$ & Optimal finite squeezing minimizing $V_{\fc}^{\alignedtag}$ & \cref{sec:filter} & \hyperref[nt:rfcstar]{p.~\pageref*{nt:rfcstar}} \\[3pt]
+$L_f^{\min}$ & Exact minimum filter-cavity length for resonant target $\eta_*$ & \cref{sec:filter} & \hyperref[eq:Lf_min_law]{Eq.~(\ref*{eq:Lf_min_law})} \\[3pt]
+$\omega_c$ & Filter-cavity angular resonance frequency ($\Delta_f = \omega_c-\omega_0$) & \cref{sec:filter} & \hyperref[nt:Deltaf]{p.~\pageref*{nt:Deltaf}} \\[3pt]
+$\mathbf{V}_0$ & Pure phase-squeezed input covariance $\operatorname{diag}(e^{2r},e^{-2r})$ & \cref{sec:filter} & \hyperref[nt:Vfc]{p.~\pageref*{nt:Vfc}} \\[3pt]
+$\alpha_{\opt}(\Omega)$ & Finite-bandwidth RSE target rotation angle $\arctan\mathcal{K}(\Omega)$ & \cref{sec:filter} & \hyperref[nt:aopt]{p.~\pageref*{nt:aopt}} \\[3pt]
+$\hat{\mathbf{u}}_\theta$ & Real quadrature measurement unit vector $(-\sin\theta,\cos\theta)^\top$ & \cref{sec:filter} & \hyperref[nt:utheta]{p.~\pageref*{nt:utheta}} \\[3pt]
+$\eta_*$ & Target resonant filter-cavity squeezed variance in $(0,1)$ & \cref{sec:filter} & \hyperref[nt:etastar]{p.~\pageref*{nt:etastar}} \\[3pt]
+$D_{\mathrm{dB}}$ & Target resonant squeezing $-10\log_{10}\eta_*$ in decibels & \cref{sec:filter} & \hyperref[nt:DdB]{p.~\pageref*{nt:DdB}} \\[3pt]
+$A_1$ & Lossless filter-cavity tangent $\Omega_0^2/\Omega^2$ & \cref{sec:filter} & \hyperref[nt:AB1]{p.~\pageref*{nt:AB1}} \\[3pt]
+$B_1$ & Finite-bandwidth RSE tangent $\mathcal{K}(\Omega)$ & \cref{sec:filter} & \hyperref[nt:AB1]{p.~\pageref*{nt:AB1}} \\[3pt]
+$\mathbf{D}$ & Sideband reflection matrix $\operatorname{diag}(r_+, r_-^*)$ & \cref{sec:filter} & \hyperref[nt:Dmat]{p.~\pageref*{nt:Dmat}} \\[3pt]
+$\mathbf{c}(\Omega)$ & Intracavity optical two-photon quadrature vector $(c_1,c_2)^\top$ & \cref{sec:spring} & \hyperref[nt:cvec]{p.~\pageref*{nt:cvec}} \\[3pt]
+$c_1(\Omega)$ & Intracavity amplitude quadrature driving radiation pressure & \cref{sec:spring} & \hyperref[nt:cvec]{p.~\pageref*{nt:cvec}} \\[3pt]
+$c_2(\Omega)$ & Intracavity phase quadrature encoding mirror displacement & \cref{sec:spring} & \hyperref[nt:cvec]{p.~\pageref*{nt:cvec}} \\[3pt]
+$G_0$ & Optomechanical cavity coupling coefficient ($\theta_{\sr}=\hbar G_0^2/\mu_{\red}$) & \cref{sec:spring} & \hyperref[nt:G0]{p.~\pageref*{nt:G0}} \\[3pt]
+$\mathbf{M}_0$ & Bare optical-cavity transfer matrix without mirror motion & \cref{sec:spring} & \hyperref[nt:M0]{p.~\pageref*{nt:M0}} \\[3pt]
+$s$ & Laplace stability variable $-i\Omega$ & \cref{sec:spring} & \hyperref[nt:slap]{p.~\pageref*{nt:slap}} \\[3pt]
+$a_0$ & Constant coefficient $\theta_{\sr}\delta_{\sr}$ of $P_{\mathrm{stab}}(s)$ & \cref{sec:spring} & \hyperref[nt:ahur]{p.~\pageref*{nt:ahur}} \\[3pt]
+$a_1$ & Linear coefficient $2\gamma_m(\gamma_{\sr}^2+\delta_{\sr}^2)$ of $P_{\mathrm{stab}}(s)$ & \cref{sec:spring} & \hyperref[nt:ahur]{p.~\pageref*{nt:ahur}} \\[3pt]
+$a_2$ & Quadratic coefficient $\gamma_{\sr}^2+\delta_{\sr}^2+4\gamma_{\sr}\gamma_m$ of $P_{\mathrm{stab}}(s)$ & \cref{sec:spring} & \hyperref[nt:ahur]{p.~\pageref*{nt:ahur}} \\[3pt]
+$a_3$ & Cubic coefficient $2(\gamma_{\sr}+\gamma_m)$ of $P_{\mathrm{stab}}(s)$ & \cref{sec:spring} & \hyperref[nt:ahur]{p.~\pageref*{nt:ahur}} \\[3pt]
+$\Delta_2$ & Second Hurwitz determinant $a_3 a_2 - a_1$ & \cref{sec:spring} & \hyperref[nt:Dhur]{p.~\pageref*{nt:Dhur}} \\[3pt]
+$\Delta_3$ & Third Hurwitz determinant $a_1\Delta_2 - a_3^2 a_0$ & \cref{sec:spring} & \hyperref[nt:Dhur]{p.~\pageref*{nt:Dhur}} \\[3pt]
+$\delta_{\sr}$ & Signal-recycling cavity detuning & \cref{sec:spring} & \hyperref[nt:deltsr]{p.~\pageref*{nt:deltsr}} \\[3pt]
+$\gamma_{\sr}$ & Signal-recycling cavity half-bandwidth & \cref{sec:spring} & \hyperref[nt:gamsr]{p.~\pageref*{nt:gamsr}} \\[3pt]
+$x(\Omega)$ & Differential mirror arm-length displacement & \cref{sec:spring} & \hyperref[nt:xdisp]{p.~\pageref*{nt:xdisp}} \\[3pt]
+$\gamma_m$ & Mechanical/feedback viscous damping rate ($\gamma_m \ge 0$) & \cref{sec:spring} & \hyperref[nt:gamm]{p.~\pageref*{nt:gamm}} \\[3pt]
+$\theta_{\sr}$ & Single-mode SR optomechanical power parameter $\Theta/2$ & \cref{sec:spring} & \hyperref[nt:thetasr]{p.~\pageref*{nt:thetasr}} \\[3pt]
+$D_c(\Omega)$ & Detuned SR optical cavity denominator $(\gamma_{\sr}-i\Omega)^2+\delta_{\sr}^2$ & \cref{sec:spring} & \hyperref[nt:Dc]{p.~\pageref*{nt:Dc}} \\[3pt]
+$P_{\mathrm{char}}(\Omega)$ & Coupled optomechanical characteristic polynomial & \cref{sec:spring} & \hyperref[nt:Pchar]{p.~\pageref*{nt:Pchar}} \\[3pt]
+$\mathbf{M}_{\sr}(\Omega)$ & Exact detuned-SR $2\times 2$ symplectic transfer matrix & \cref{sec:spring} & \hyperref[eq:Msr_exact]{Eq.~(\ref*{eq:Msr_exact})} \\[3pt]
+$\mathbf{g}_{\sr}(\Omega)$ & Detuned-SR strain signal transfer vector & \cref{sec:spring} & \hyperref[eq:Msr_exact]{Eq.~(\ref*{eq:Msr_exact})} \\[3pt]
+$C_{11}$ & Upper-left diagonal numerator entry of $\mathbf{M}_{\sr}(\Omega)$ & \cref{sec:spring} & \hyperref[eq:Msr_exact]{Eq.~(\ref*{eq:Msr_exact})} \\[3pt]
+$C_{22}$ & Lower-right diagonal numerator entry of $\mathbf{M}_{\sr}(\Omega)$ ($C_{22}=C_{11}$) & \cref{sec:spring} & \hyperref[eq:Msr_exact]{Eq.~(\ref*{eq:Msr_exact})} \\[3pt]
+$C_{12}$ & Upper off-diagonal numerator entry of $\mathbf{M}_{\sr}(\Omega)$ & \cref{sec:spring} & \hyperref[eq:Msr_exact]{Eq.~(\ref*{eq:Msr_exact})} \\[3pt]
+$C_{21}$ & Lower off-diagonal numerator entry of $\mathbf{M}_{\sr}(\Omega)$ & \cref{sec:spring} & \hyperref[eq:Msr_exact]{Eq.~(\ref*{eq:Msr_exact})} \\[3pt]
+$P_{\mathrm{stab}}(s)$ & Damped Laplace-domain characteristic quartic & \cref{sec:spring} & \hyperref[thm:optical_spring]{Thm.~\ref*{thm:optical_spring}} \\[3pt]
+$\Theta_{\crit}$ & Exact Routh--Hurwitz critical coupling threshold & \cref{sec:spring} & \hyperref[eq:routh_hurwitz]{Eq.~(\ref*{eq:routh_hurwitz})} \\[3pt]
+$\Omega_{\Hopf}$ & Optical-spring Hopf bifurcation frequency & \cref{sec:spring} & \hyperref[nt:OmHopf]{p.~\pageref*{nt:OmHopf}} \\[3pt]
+$\Omega_1$ & Exact radiation-pressure cancellation frequency $\sqrt{\theta_{\sr}/\delta_{\sr}}$ & \cref{sec:spring} & \hyperref[nt:Om1]{p.~\pageref*{nt:Om1}} \\[3pt]
+$\Omega_\pm$ & Coupled optical-cavity ($\Omega_+$) and optical-spring ($\Omega_-$) resonances & \cref{sec:spring} & \hyperref[nt:Ompm]{p.~\pageref*{nt:Ompm}} \\[3pt]
+$S_h^{\cl}(f)$ & Non-quantum classical (seismic/thermal) strain noise PSD & \cref{sec:astro} & \hyperref[nt:Shcl]{p.~\pageref*{nt:Shcl}} \\[3pt]
+$f_{\ISCO}$ & Schwarzschild ISCO inspiral cutoff frequency & \cref{sec:astro} & \hyperref[nt:fISCO]{p.~\pageref*{nt:fISCO}} \\[3pt]
+$\eta_{\cl}(f)$ & Classical-to-quantum noise ratio $S_h^{\cl}(f)/S_h^{q,0}(f)$ & \cref{sec:astro} & \hyperref[nt:etacl]{p.~\pageref*{nt:etacl}} \\[3pt]
+$\kappa_{\sq}(f)$ & Quantum noise reduction factor $S_h^{q,\FDS}(f)/S_h^{q,0}(f)$ & \cref{sec:astro} & \hyperref[nt:kapsq]{p.~\pageref*{nt:kapsq}} \\[3pt]
+$\mathcal{G}_{\SNR}$ & Matched-filter inspiral SNR gain $\rho_{\FDS}/\rho_0$ & \cref{sec:astro} & \hyperref[nt:GSNR]{p.~\pageref*{nt:GSNR}} \\[3pt]
+$\mathcal{G}_V$ & Detection-volume gain $\mathcal{G}_{\SNR}^3$ & \cref{sec:astro} & \hyperref[nt:GV]{p.~\pageref*{nt:GV}} \\[3pt]
+$w_0(f)$ & Normalized unsqueezed inspiral sensitivity weight & \cref{sec:astro} & \hyperref[nt:w0f]{p.~\pageref*{nt:w0f}} \\[3pt]
+$S_h^q(f)$ & Quantum strain noise PSD component & \cref{sec:astro} & \hyperref[nt:Shq]{p.~\pageref*{nt:Shq}} \\[3pt]
+$S_h^{q,0}(f)$ & Unsqueezed quantum strain noise PSD baseline & \cref{sec:astro} & \hyperref[nt:etacl]{p.~\pageref*{nt:etacl}} \\[3pt]
+$S_h^{q,\FDS}(f)$ & Frequency-dependent squeezed quantum strain noise PSD & \cref{sec:astro} & \hyperref[nt:kapsq]{p.~\pageref*{nt:kapsq}} \\[3pt]
+$m_1$ & Primary compact-binary component mass & \cref{sec:astro} & \hyperref[nt:m12]{p.~\pageref*{nt:m12}} \\[3pt]
+$m_2$ & Secondary compact-binary component mass & \cref{sec:astro} & \hyperref[nt:m12]{p.~\pageref*{nt:m12}} \\[3pt]
+$M_{\tot}$ & Compact-binary total mass $m_1 + m_2$ & \cref{sec:astro} & \hyperref[nt:m12]{p.~\pageref*{nt:m12}} \\[3pt]
+$\mathcal{M}_c$ & Compact-binary chirp mass $(m_1 m_2)^{3/5}M_{\tot}^{-1/5}$ & \cref{sec:astro} & \hyperref[nt:m12]{p.~\pageref*{nt:m12}} \\[3pt]
+$f_{\min}$ & Lower inspiral integration cutoff frequency & \cref{sec:astro} & \hyperref[nt:I7]{p.~\pageref*{nt:I7}} \\[3pt]
+$\rho$ & Matched-filter inspiral SNR (distinct from $\Omega_0/\gamma$ in \cref{sec:filter}) & \cref{sec:astro} & \hyperref[nt:rhoSNR]{p.~\pageref*{nt:rhoSNR}} \\[3pt]
+$\rho_0$ & Unsqueezed baseline matched-filter inspiral SNR & \cref{sec:astro} & \hyperref[nt:GSNR]{p.~\pageref*{nt:GSNR}} \\[3pt]
+$\rho_{\FDS}$ & Frequency-dependent squeezed matched-filter inspiral SNR & \cref{sec:astro} & \hyperref[nt:GSNR]{p.~\pageref*{nt:GSNR}} \\[3pt]
+$D_R$ & Orientation-averaged binary inspiral detection range & \cref{sec:astro} & \hyperref[nt:DR]{p.~\pageref*{nt:DR}} \\[3pt]
+$\tilde{\Lambda}$ & Binary neutron-star tidal deformability (distinct from $\tilde{\Lambda}_{\mathrm{out}}$) & \cref{sec:open} & \hyperref[nt:LamTidal]{p.~\pageref*{nt:LamTidal}} \\[3pt]
+$I_7[S_h]$ & Inspiral sensitivity integral & \cref{sec:astro} & \hyperref[nt:I7]{p.~\pageref*{nt:I7}} \\
+\end{longtable}
+}
+
+\end{document}

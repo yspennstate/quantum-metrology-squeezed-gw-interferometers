@@ -1,0 +1,1085 @@
+[
+  {
+    "key": "Caves81",
+    "doi": "10.1103/physrevd.23.1693",
+    "authors": [
+      "Carlton M. Caves"
+    ],
+    "author_count": 1,
+    "title": "Quantum-mechanical noise in an interferometer",
+    "journal": "Physical Review D",
+    "volume": "23",
+    "issue": "8",
+    "page": "1693-1708",
+    "year": 1981
+  },
+  {
+    "key": "CavesSchumaker85",
+    "doi": "10.1103/physreva.31.3068",
+    "authors": [
+      "Carlton M. Caves",
+      "Bonny L. Schumaker"
+    ],
+    "author_count": 2,
+    "title": "New formalism for two-photon quantum optics. I. Quadrature phases and squeezed states",
+    "journal": "Physical Review A",
+    "volume": "31",
+    "issue": "5",
+    "page": "3068-3092",
+    "year": 1985
+  },
+  {
+    "key": "SchumakerCaves85",
+    "doi": "10.1103/physreva.31.3093",
+    "authors": [
+      "Bonny L. Schumaker",
+      "Carlton M. Caves"
+    ],
+    "author_count": 2,
+    "title": "New formalism for two-photon quantum optics. II. Mathematical foundation and compact notation",
+    "journal": "Physical Review A",
+    "volume": "31",
+    "issue": "5",
+    "page": "3093-3111",
+    "year": 1985
+  },
+  {
+    "key": "JaekelReynaud90",
+    "doi": "10.1209/0295-5075/13/4/003",
+    "authors": [
+      "M T Jaekel",
+      "S Reynaud"
+    ],
+    "author_count": 2,
+    "title": "Quantum Limits in Interferometric Measurements",
+    "journal": "Europhysics Letters",
+    "volume": "13",
+    "issue": "4",
+    "page": "301-306",
+    "year": 1990
+  },
+  {
+    "key": "PaceCollettWalls93",
+    "doi": "10.1103/physreva.47.3173",
+    "authors": [
+      "A. F. Pace",
+      "M. J. Collett",
+      "D. F. Walls"
+    ],
+    "author_count": 3,
+    "title": "Quantum limits in interferometric detection of gravitational radiation",
+    "journal": "Physical Review A",
+    "volume": "47",
+    "issue": "4",
+    "page": "3173-3189",
+    "year": 1993
+  },
+  {
+    "key": "BraunsteinCaves94",
+    "doi": "10.1103/physrevlett.72.3439",
+    "authors": [
+      "Samuel L. Braunstein",
+      "Carlton M. Caves"
+    ],
+    "author_count": 2,
+    "title": "Statistical distance and the geometry of quantum states",
+    "journal": "Physical Review Letters",
+    "volume": "72",
+    "issue": "22",
+    "page": "3439-3443",
+    "year": 1994
+  },
+  {
+    "key": "CutlerFlanagan94",
+    "doi": "10.1103/physrevd.49.2658",
+    "authors": [
+      "Curt Cutler",
+      "Éanna E. Flanagan"
+    ],
+    "author_count": 2,
+    "title": "Gravitational waves from merging compact binaries: How accurately can one extract the binary’s parameters from the inspiral waveform?",
+    "journal": "Physical Review D",
+    "volume": "49",
+    "issue": "6",
+    "page": "2658-2697",
+    "year": 1994
+  },
+  {
+    "key": "FinnChernoff93",
+    "doi": "10.1103/physrevd.47.2198",
+    "authors": [
+      "Lee Samuel Finn",
+      "David F. Chernoff"
+    ],
+    "author_count": 2,
+    "title": "Observing binary inspiral in gravitational radiation: One interferometer",
+    "journal": "Physical Review D",
+    "volume": "47",
+    "issue": "6",
+    "page": "2198-2219",
+    "year": 1993
+  },
+  {
+    "key": "BraginskyKhalili96",
+    "doi": "10.1103/revmodphys.68.1",
+    "authors": [
+      "V. B. Braginsky",
+      "F. Ya. Khalili"
+    ],
+    "author_count": 2,
+    "title": "Quantum nondemolition measurements: the route from toys to tools",
+    "journal": "Reviews of Modern Physics",
+    "volume": "68",
+    "issue": "1",
+    "page": "1-11",
+    "year": 1996
+  },
+  {
+    "key": "BraginskyGorodetskyKhalili00",
+    "doi": "10.1103/physrevd.61.044002",
+    "authors": [
+      "Vladimir B. Braginsky",
+      "Mikhail L. Gorodetsky",
+      "Farid Ya. Khalili",
+      "Kip S. Thorne"
+    ],
+    "author_count": 4,
+    "title": "Dual-resonator speed meter for a free test mass",
+    "journal": "Physical Review D",
+    "volume": "61",
+    "issue": "4",
+    "page": "044002",
+    "year": 2000
+  },
+  {
+    "key": "BuonannoChen01",
+    "doi": "10.1103/physrevd.64.042006",
+    "authors": [
+      "Alessandra Buonanno",
+      "Yanbei Chen"
+    ],
+    "author_count": 2,
+    "title": "Quantum noise in second generation, signal-recycled laser interferometric gravitational-wave detectors",
+    "journal": "Physical Review D",
+    "volume": "64",
+    "issue": "4",
+    "page": "042006",
+    "year": 2001
+  },
+  {
+    "key": "BuonannoChen02",
+    "doi": "10.1103/physrevd.65.042001",
+    "authors": [
+      "Alessandra Buonanno",
+      "Yanbei Chen"
+    ],
+    "author_count": 2,
+    "title": "Signal recycled laser-interferometer gravitational-wave detectors as optical springs",
+    "journal": "Physical Review D",
+    "volume": "65",
+    "issue": "4",
+    "page": "042001",
+    "year": 2002
+  },
+  {
+    "key": "Kimble02",
+    "doi": "10.1103/physrevd.65.022002",
+    "authors": [
+      "H. J. Kimble",
+      "Yuri Levin",
+      "Andrey B. Matsko",
+      "Kip S. Thorne",
+      "Sergey P. Vyatchanin"
+    ],
+    "author_count": 5,
+    "title": "Conversion of conventional gravitational-wave interferometers into quantum nondemolition interferometers by modifying their input and/or output optics",
+    "journal": "Physical Review D",
+    "volume": "65",
+    "issue": "2",
+    "page": "022002",
+    "year": 2001
+  },
+  {
+    "key": "BuonannoChen03",
+    "doi": "10.1103/physrevd.67.062002",
+    "authors": [
+      "Alessandra Buonanno",
+      "Yanbei Chen"
+    ],
+    "author_count": 2,
+    "title": "Scaling law in signal recycled laser-interferometer gravitational-wave detectors",
+    "journal": "Physical Review D",
+    "volume": "67",
+    "issue": "6",
+    "page": "062002",
+    "year": 2003
+  },
+  {
+    "key": "Harms03",
+    "doi": "10.1103/physrevd.68.042001",
+    "authors": [
+      "Jan Harms",
+      "Yanbei Chen",
+      "Simon Chelkowski",
+      "Alexander Franzen",
+      "Henning Vahlbruch",
+      "Karsten Danzmann",
+      "Roman Schnabel"
+    ],
+    "author_count": 7,
+    "title": "Squeezed-input, optical-spring, signal-recycled gravitational-wave detectors",
+    "journal": "Physical Review D",
+    "volume": "68",
+    "issue": "4",
+    "page": "042001",
+    "year": 2003
+  },
+  {
+    "key": "GiovannettiLloydMaccone04",
+    "doi": "10.1126/science.1104149",
+    "authors": [
+      "Vittorio Giovannetti",
+      "Seth Lloyd",
+      "Lorenzo Maccone"
+    ],
+    "author_count": 3,
+    "title": "Quantum-Enhanced Measurements: Beating the Standard Quantum Limit",
+    "journal": "Science",
+    "volume": "306",
+    "issue": "5700",
+    "page": "1330-1336",
+    "year": 2004
+  },
+  {
+    "key": "Corbitt06",
+    "doi": "10.1103/physreva.74.021802",
+    "authors": [
+      "Thomas Corbitt",
+      "David Ottaway",
+      "Edith Innerhofer",
+      "Jason Pelc",
+      "Nergis Mavalvala"
+    ],
+    "author_count": 5,
+    "title": "Measurement of radiation-pressure-induced optomechanical dynamics in a suspended Fabry-Perot cavity",
+    "journal": "Physical Review A",
+    "volume": "74",
+    "issue": "2",
+    "page": "021802",
+    "year": 2006
+  },
+  {
+    "key": "Corbitt07",
+    "doi": "10.1103/physrevlett.98.150802",
+    "authors": [
+      "Thomas Corbitt",
+      "Yanbei Chen",
+      "Edith Innerhofer",
+      "Helge Müller-Ebhardt",
+      "David Ottaway",
+      "Henning Rehbein",
+      "Daniel Sigg",
+      "Stanley Whitcomb",
+      "Christopher Wipf",
+      "Nergis Mavalvala"
+    ],
+    "author_count": 10,
+    "title": "An All-Optical Trap for a Gram-Scale Mirror",
+    "journal": "Physical Review Letters",
+    "volume": "98",
+    "issue": "15",
+    "page": "150802",
+    "year": 2007
+  },
+  {
+    "key": "Paris09",
+    "doi": "10.1142/s0219749909004839",
+    "authors": [
+      "MATTEO G. A. PARIS"
+    ],
+    "author_count": 1,
+    "title": "QUANTUM ESTIMATION FOR QUANTUM TECHNOLOGY",
+    "journal": "International Journal of Quantum Information",
+    "volume": "07",
+    "issue": "supp01",
+    "page": "125-137",
+    "year": 2009
+  },
+  {
+    "key": "Khalili10",
+    "doi": "10.1103/physrevd.81.122002",
+    "authors": [
+      "F. Ya. Khalili"
+    ],
+    "author_count": 1,
+    "title": "Optimal configurations of filter cavity in future gravitational-wave detectors",
+    "journal": "Physical Review D",
+    "volume": "81",
+    "issue": "12",
+    "page": "122002",
+    "year": 2010
+  },
+  {
+    "key": "Punturo10ET",
+    "doi": "10.1088/0264-9381/27/19/194002",
+    "authors": [
+      "M Punturo",
+      "M Abernathy",
+      "F Acernese",
+      "B Allen",
+      "N Andersson",
+      "K Arun",
+      "F Barone",
+      "B Barr",
+      "M Barsuglia",
+      "M Beker"
+    ],
+    "author_count": 135,
+    "title": "The Einstein Telescope: a third-generation gravitational wave observatory",
+    "journal": "Classical and Quantum Gravity",
+    "volume": "27",
+    "issue": "19",
+    "page": "194002",
+    "year": 2010
+  },
+  {
+    "key": "Hild11ETD",
+    "doi": "10.1088/0264-9381/28/9/094013",
+    "authors": [
+      "S Hild",
+      "M Abernathy",
+      "F Acernese",
+      "P Amaro-Seoane",
+      "N Andersson",
+      "K Arun",
+      "F Barone",
+      "B Barr",
+      "M Barsuglia",
+      "M Beker"
+    ],
+    "author_count": 139,
+    "title": "Sensitivity studies for third-generation gravitational wave observatories",
+    "journal": "Classical and Quantum Gravity",
+    "volume": "28",
+    "issue": "9",
+    "page": "094013",
+    "year": 2011
+  },
+  {
+    "key": "Escher11",
+    "doi": "10.1038/nphys1958",
+    "authors": [
+      "B. M. Escher",
+      "R. L. de Matos Filho",
+      "L. Davidovich"
+    ],
+    "author_count": 3,
+    "title": "General framework for estimating the ultimate precision limit in noisy quantum-enhanced metrology",
+    "journal": "Nature Physics",
+    "volume": "7",
+    "issue": "5",
+    "page": "406-411",
+    "year": 2011
+  },
+  {
+    "key": "GiovannettiLloydMaccone11",
+    "doi": "10.1038/nphoton.2011.35",
+    "authors": [
+      "Vittorio Giovannetti",
+      "Seth Lloyd",
+      "Lorenzo Maccone"
+    ],
+    "author_count": 3,
+    "title": "Advances in quantum metrology",
+    "journal": "Nature Photonics",
+    "volume": "5",
+    "issue": "4",
+    "page": "222-229",
+    "year": 2011
+  },
+  {
+    "key": "TsangWisemanCaves11",
+    "doi": "10.1103/physrevlett.106.090401",
+    "authors": [
+      "Mankei Tsang",
+      "Howard M. Wiseman",
+      "Carlton M. Caves"
+    ],
+    "author_count": 3,
+    "title": "Fundamental Quantum Limit to Waveform Estimation",
+    "journal": "Physical Review Letters",
+    "volume": "106",
+    "issue": "9",
+    "page": "090401",
+    "year": 2011
+  },
+  {
+    "key": "Mehmet11",
+    "doi": "10.1364/oe.19.025763",
+    "authors": [
+      "Moritz Mehmet",
+      "Stefan Ast",
+      "Tobias Eberle",
+      "Sebastian Steinlechner",
+      "Henning Vahlbruch",
+      "Roman Schnabel"
+    ],
+    "author_count": 6,
+    "title": "Squeezed light at 1550 nm with a quantum noise reduction of 123 dB",
+    "journal": "Optics Express",
+    "volume": "19",
+    "issue": "25",
+    "page": "25763",
+    "year": 2011
+  },
+  {
+    "key": "DanilishinKhalili12",
+    "doi": "10.12942/lrr-2012-5",
+    "authors": [
+      "Stefan L. Danilishin",
+      "Farid Ya. Khalili"
+    ],
+    "author_count": 2,
+    "title": "Quantum Measurement Theory in Gravitational-Wave Detectors",
+    "journal": "Living Reviews in Relativity",
+    "volume": "15",
+    "issue": "1",
+    "page": "5",
+    "year": 2012
+  },
+  {
+    "key": "Demkowicz12",
+    "doi": "10.1038/ncomms2067",
+    "authors": [
+      "Rafał Demkowicz-Dobrzański",
+      "Jan Kołodyński",
+      "Mădălin Guţă"
+    ],
+    "author_count": 3,
+    "title": "The elusive Heisenberg limit in quantum-enhanced metrology",
+    "journal": "Nature Communications",
+    "volume": "3",
+    "issue": "1",
+    "page": "1063",
+    "year": 2012
+  },
+  {
+    "key": "Aasi13LIGO",
+    "doi": "10.1038/nphoton.2013.177",
+    "authors": [
+      "J. Aasi",
+      "J. Abadie",
+      "B. P. Abbott",
+      "R. Abbott",
+      "T. D. Abbott",
+      "M. R. Abernathy",
+      "C. Adams",
+      "T. Adams",
+      "P. Addesso",
+      "R. X. Adhikari"
+    ],
+    "author_count": 660,
+    "title": "Enhanced sensitivity of the LIGO gravitational wave detector by using squeezed states of light",
+    "journal": "Nature Photonics",
+    "volume": "7",
+    "issue": "8",
+    "page": "613-619",
+    "year": 2013
+  },
+  {
+    "key": "Grote13GEO",
+    "doi": "10.1103/physrevlett.110.181101",
+    "authors": [
+      "H. Grote",
+      "K. Danzmann",
+      "K. L. Dooley",
+      "R. Schnabel",
+      "J. Slutsky",
+      "H. Vahlbruch"
+    ],
+    "author_count": 6,
+    "title": "First Long-Term Application of Squeezed States of Light in a Gravitational-Wave Observatory",
+    "journal": "Physical Review Letters",
+    "volume": "110",
+    "issue": "18",
+    "page": "181101",
+    "year": 2013
+  },
+  {
+    "key": "Evans13FC",
+    "doi": "10.1103/physrevd.88.022002",
+    "authors": [
+      "M. Evans",
+      "L. Barsotti",
+      "P. Kwee",
+      "J. Harms",
+      "H. Miao"
+    ],
+    "author_count": 5,
+    "title": "Realistic filter cavities for advanced gravitational wave detectors",
+    "journal": "Physical Review D",
+    "volume": "88",
+    "issue": "2",
+    "page": "022002",
+    "year": 2013
+  },
+  {
+    "key": "Kwee14FC",
+    "doi": "10.1103/physrevd.90.062006",
+    "authors": [
+      "P. Kwee",
+      "J. Miller",
+      "T. Isogai",
+      "L. Barsotti",
+      "M. Evans"
+    ],
+    "author_count": 5,
+    "title": "Decoherence and degradation of squeezed states in quantum filter cavities",
+    "journal": "Physical Review D",
+    "volume": "90",
+    "issue": "6",
+    "page": "062006",
+    "year": 2014
+  },
+  {
+    "key": "Oelker14",
+    "doi": "10.1364/oe.22.021106",
+    "authors": [
+      "E. Oelker",
+      "L. Barsotti",
+      "S. Dwyer",
+      "D. Sigg",
+      "N. Mavalvala"
+    ],
+    "author_count": 5,
+    "title": "Squeezed light for advanced gravitational wave detectors and beyond",
+    "journal": "Optics Express",
+    "volume": "22",
+    "issue": "17",
+    "page": "21106",
+    "year": 2014
+  },
+  {
+    "key": "Oelker16",
+    "doi": "10.1103/physrevlett.116.041102",
+    "authors": [
+      "Eric Oelker",
+      "Tomoki Isogai",
+      "John Miller",
+      "Maggie Tse",
+      "Lisa Barsotti",
+      "Nergis Mavalvala",
+      "Matthew Evans"
+    ],
+    "author_count": 7,
+    "title": "Audio-Band Frequency-Dependent Squeezing for Gravitational-Wave Detectors",
+    "journal": "Physical Review Letters",
+    "volume": "116",
+    "issue": "4",
+    "page": "041102",
+    "year": 2016
+  },
+  {
+    "key": "Vahlbruch16",
+    "doi": "10.1103/physrevlett.117.110801",
+    "authors": [
+      "Henning Vahlbruch",
+      "Moritz Mehmet",
+      "Karsten Danzmann",
+      "Roman Schnabel"
+    ],
+    "author_count": 4,
+    "title": "Detection of 15 dB Squeezed States of Light and their Application for the Absolute Calibration of Photoelectric Quantum Efficiency",
+    "journal": "Physical Review Letters",
+    "volume": "117",
+    "issue": "11",
+    "page": "110801",
+    "year": 2016
+  },
+  {
+    "key": "Abbott16GW150914",
+    "doi": "10.1103/physrevlett.116.061102",
+    "authors": [
+      "B. P. Abbott",
+      "R. Abbott",
+      "T. D. Abbott",
+      "M. R. Abernathy",
+      "F. Acernese",
+      "K. Ackley",
+      "C. Adams",
+      "T. Adams",
+      "P. Addesso",
+      "R. X. Adhikari"
+    ],
+    "author_count": 1011,
+    "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+    "journal": "Physical Review Letters",
+    "volume": "116",
+    "issue": "6",
+    "page": "061102",
+    "year": 2016
+  },
+  {
+    "key": "Abbott17GW170817",
+    "doi": "10.1103/physrevlett.119.161101",
+    "authors": [
+      "B. P. Abbott",
+      "R. Abbott",
+      "T. D. Abbott",
+      "F. Acernese",
+      "K. Ackley",
+      "C. Adams",
+      "T. Adams",
+      "P. Addesso",
+      "R. X. Adhikari",
+      "V. B. Adya"
+    ],
+    "author_count": 1124,
+    "title": "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral",
+    "journal": "Physical Review Letters",
+    "volume": "119",
+    "issue": "16",
+    "page": "161101",
+    "year": 2017
+  },
+  {
+    "key": "Miao17SQL",
+    "doi": "10.1103/physrevlett.119.050801",
+    "authors": [
+      "Haixing Miao",
+      "Rana X Adhikari",
+      "Yiqiu Ma",
+      "Belinda Pang",
+      "Yanbei Chen"
+    ],
+    "author_count": 5,
+    "title": "Towards the Fundamental Quantum Limit of Linear Measurements of Classical Signals",
+    "journal": "Physical Review Letters",
+    "volume": "119",
+    "issue": "5",
+    "page": "050801",
+    "year": 2017
+  },
+  {
+    "key": "Schnabel17",
+    "doi": "10.1016/j.physrep.2017.04.001",
+    "authors": [
+      "Roman Schnabel"
+    ],
+    "author_count": 1,
+    "title": "Squeezed states of light and their applications in laser interferometers",
+    "journal": "Physics Reports",
+    "volume": "684",
+    "issue": "",
+    "page": "1-51",
+    "year": 2017
+  },
+  {
+    "key": "Ma17EPR",
+    "doi": "10.1038/nphys4118",
+    "authors": [
+      "Yiqiu Ma",
+      "Haixing Miao",
+      "Belinda Heyun Pang",
+      "Matthew Evans",
+      "Chunnong Zhao",
+      "Jan Harms",
+      "Roman Schnabel",
+      "Yanbei Chen"
+    ],
+    "author_count": 8,
+    "title": "Proposal for gravitational-wave detection beyond the standard quantum limit through EPR entanglement",
+    "journal": "Nature Physics",
+    "volume": "13",
+    "issue": "8",
+    "page": "776-780",
+    "year": 2017
+  },
+  {
+    "key": "Danilishin19LRR",
+    "doi": "10.1007/s41114-019-0018-y",
+    "authors": [
+      "Stefan L. Danilishin",
+      "Farid Ya. Khalili",
+      "Haixing Miao"
+    ],
+    "author_count": 3,
+    "title": "Advanced quantum techniques for future gravitational-wave detectors",
+    "journal": "Living Reviews in Relativity",
+    "volume": "22",
+    "issue": "1",
+    "page": "2",
+    "year": 2019
+  },
+  {
+    "key": "Miao19Loss",
+    "doi": "10.1103/physrevx.9.011053",
+    "authors": [
+      "Haixing Miao",
+      "Nicolas D. Smith",
+      "Matthew Evans"
+    ],
+    "author_count": 3,
+    "title": "Quantum Limit for Laser Interferometric Gravitational-Wave Detectors from Optical Dissipation",
+    "journal": "Physical Review X",
+    "volume": "9",
+    "issue": "1",
+    "page": "011053",
+    "year": 2019
+  },
+  {
+    "key": "Tse19O3",
+    "doi": "10.1103/physrevlett.123.231107",
+    "authors": [
+      "M. Tse",
+      "Haocun Yu",
+      "N. Kijbunchoo",
+      "A. Fernandez-Galiana",
+      "P. Dupej",
+      "L. Barsotti",
+      "C. D. Blair",
+      "D. D. Brown",
+      "S. E. Dwyer",
+      "A. Effler"
+    ],
+    "author_count": 201,
+    "title": "Quantum-Enhanced Advanced LIGO Detectors in the Era of Gravitational-Wave Astronomy",
+    "journal": "Physical Review Letters",
+    "volume": "123",
+    "issue": "23",
+    "page": "231107",
+    "year": 2019
+  },
+  {
+    "key": "Acernese19Virgo",
+    "doi": "10.1103/physrevlett.123.231108",
+    "authors": [
+      "F. Acernese",
+      "M. Agathos",
+      "L. Aiello",
+      "A. Allocca",
+      "A. Amato",
+      "S. Ansoldi",
+      "S. Antier",
+      "M. Arène",
+      "N. Arnaud",
+      "S. Ascenzi"
+    ],
+    "author_count": 358,
+    "title": "Increasing the Astrophysical Reach of the Advanced Virgo Detector via the Application of Squeezed Vacuum States of Light",
+    "journal": "Physical Review Letters",
+    "volume": "123",
+    "issue": "23",
+    "page": "231108",
+    "year": 2019
+  },
+  {
+    "key": "Buikema20O3",
+    "doi": "10.1103/physrevd.102.062003",
+    "authors": [
+      "A. Buikema",
+      "C. Cahillane",
+      "G. L. Mansell",
+      "C. D. Blair",
+      "R. Abbott",
+      "C. Adams",
+      "R. X. Adhikari",
+      "A. Ananyeva",
+      "S. Appert",
+      "K. Arai"
+    ],
+    "author_count": 198,
+    "title": "Sensitivity and performance of the Advanced LIGO detectors in the third observing run",
+    "journal": "Physical Review D",
+    "volume": "102",
+    "issue": "6",
+    "page": "062003",
+    "year": 2020
+  },
+  {
+    "key": "McCuller20FDS",
+    "doi": "10.1103/physrevlett.124.171102",
+    "authors": [
+      "L. McCuller",
+      "C. Whittle",
+      "D. Ganapathy",
+      "K. Komori",
+      "M. Tse",
+      "A. Fernandez-Galiana",
+      "L. Barsotti",
+      "P. Fritschel",
+      "M. MacInnis",
+      "F. Matichard"
+    ],
+    "author_count": 16,
+    "title": "Frequency-Dependent Squeezing for Advanced LIGO",
+    "journal": "Physical Review Letters",
+    "volume": "124",
+    "issue": "17",
+    "page": "171102",
+    "year": 2020
+  },
+  {
+    "key": "Yu20Nature",
+    "doi": "10.1038/s41586-020-2420-8",
+    "authors": [
+      "Haocun Yu",
+      "L. McCuller",
+      "M. Tse",
+      "N. Kijbunchoo",
+      "L. Barsotti",
+      "N. Mavalvala",
+      "J. Betzwieser",
+      "C. D. Blair",
+      "S. E. Dwyer",
+      "A. Effler"
+    ],
+    "author_count": 199,
+    "title": "Quantum correlations between light and the kilogram-mass mirrors of LIGO",
+    "journal": "Nature",
+    "volume": "583",
+    "issue": "7814",
+    "page": "43-47",
+    "year": 2020
+  },
+  {
+    "key": "Zhao20FDS",
+    "doi": "10.1103/physrevlett.124.171101",
+    "authors": [
+      "Yuhang Zhao",
+      "Naoki Aritomi",
+      "Eleonora Capocasa",
+      "Matteo Leonardi",
+      "Marc Eisenmann",
+      "Yuefan Guo",
+      "Eleonora Polini",
+      "Akihiro Tomura",
+      "Koji Arai",
+      "Yoichi Aso"
+    ],
+    "author_count": 23,
+    "title": "Frequency-Dependent Squeezed Vacuum Source for Broadband Quantum Noise Reduction in Advanced Gravitational-Wave Detectors",
+    "journal": "Physical Review Letters",
+    "volume": "124",
+    "issue": "17",
+    "page": "171101",
+    "year": 2020
+  },
+  {
+    "key": "Chen21Horizon",
+    "doi": "10.1088/1361-6382/abd594",
+    "authors": [
+      "Hsin-Yu Chen",
+      "Daniel E Holz",
+      "John Miller",
+      "Matthew Evans",
+      "Salvatore Vitale",
+      "Jolien Creighton"
+    ],
+    "author_count": 6,
+    "title": "Distance measures in gravitational-wave astrophysics and cosmology",
+    "journal": "Classical and Quantum Gravity",
+    "volume": "38",
+    "issue": "5",
+    "page": "055010",
+    "year": 2021
+  },
+  {
+    "key": "Lough21GEO",
+    "doi": "10.1103/physrevlett.126.041102",
+    "authors": [
+      "James Lough",
+      "Emil Schreiber",
+      "Fabio Bergamin",
+      "Hartmut Grote",
+      "Moritz Mehmet",
+      "Henning Vahlbruch",
+      "Christoph Affeldt",
+      "Marc Brinkmann",
+      "Aparna Bisht",
+      "Volker Kringel"
+    ],
+    "author_count": 17,
+    "title": "First Demonstration of 6 dB Quantum Noise Reduction in a Kilometer Scale Gravitational Wave Observatory",
+    "journal": "Physical Review Letters",
+    "volume": "126",
+    "issue": "4",
+    "page": "041102",
+    "year": 2021
+  },
+  {
+    "key": "Whittle21",
+    "doi": "10.1126/science.abh2634",
+    "authors": [
+      "Chris Whittle",
+      "Evan D. Hall",
+      "Sheila Dwyer",
+      "Nergis Mavalvala",
+      "Vivishek Sudhir",
+      "R. Abbott",
+      "A. Ananyeva",
+      "C. Austin",
+      "L. Barsotti",
+      "J. Betzwieser"
+    ],
+    "author_count": 200,
+    "title": "Approaching the motional ground state of a 10-kg object",
+    "journal": "Science",
+    "volume": "372",
+    "issue": "6548",
+    "page": "1333-1336",
+    "year": 2021
+  },
+  {
+    "key": "McCuller21Loss",
+    "doi": "10.1103/physrevd.104.062006",
+    "authors": [
+      "L. McCuller",
+      "S. E. Dwyer",
+      "A. C. Green",
+      "Haocun Yu",
+      "K. Kuns",
+      "L. Barsotti",
+      "C. D. Blair",
+      "D. D. Brown",
+      "A. Effler",
+      "M. Evans"
+    ],
+    "author_count": 198,
+    "title": "LIGO’s quantum response to squeezed states",
+    "journal": "Physical Review D",
+    "volume": "104",
+    "issue": "6",
+    "page": "062006",
+    "year": 2021
+  },
+  {
+    "key": "Cahillane22",
+    "doi": "10.3390/galaxies10010036",
+    "authors": [
+      "Craig Cahillane",
+      "Georgia Mansell"
+    ],
+    "author_count": 2,
+    "title": "Review of the Advanced LIGO Gravitational Wave Observatories Leading to Observing Run Four",
+    "journal": "Galaxies",
+    "volume": "10",
+    "issue": "1",
+    "page": "36",
+    "year": 2022
+  },
+  {
+    "key": "Ganapathy23O4",
+    "doi": "10.1103/physrevx.13.041021",
+    "authors": [
+      "D. Ganapathy",
+      "W. Jia",
+      "M. Nakano",
+      "V. Xu",
+      "N. Aritomi",
+      "T. Cullen",
+      "N. Kijbunchoo",
+      "S. E. Dwyer",
+      "A. Mullavey",
+      "L. McCuller"
+    ],
+    "author_count": 183,
+    "title": "Broadband Quantum Enhancement of the LIGO Detectors with Frequency-Dependent Squeezing",
+    "journal": "Physical Review X",
+    "volume": "13",
+    "issue": "4",
+    "page": "041021",
+    "year": 2023
+  },
+  {
+    "key": "Acernese23VirgoFDS",
+    "doi": "10.1103/physrevlett.131.041403",
+    "authors": [
+      "F. Acernese",
+      "M. Agathos",
+      "A. Ain",
+      "S. Albanesi",
+      "C. Alléné",
+      "A. Allocca",
+      "A. Amato",
+      "C. Amra",
+      "M. Andia",
+      "T. Andrade"
+    ],
+    "author_count": 547,
+    "title": "Frequency-Dependent Squeezed Vacuum Source for the Advanced Virgo Gravitational-Wave Detector",
+    "journal": "Physical Review Letters",
+    "volume": "131",
+    "issue": "4",
+    "page": "041403",
+    "year": 2023
+  },
+  {
+    "key": "Jia24Science",
+    "doi": "10.1126/science.ado8069",
+    "authors": [
+      "Wenxuan Jia",
+      "Victoria Xu",
+      "Kevin Kuns",
+      "Masayuki Nakano",
+      "Lisa Barsotti",
+      "Matthew Evans",
+      "Nergis Mavalvala",
+      "R. Abbott",
+      "I. Abouelfettouh",
+      "R. X. Adhikari"
+    ],
+    "author_count": 171,
+    "title": "Squeezing the quantum noise of a gravitational-wave detector below the standard quantum limit",
+    "journal": "Science",
+    "volume": "385",
+    "issue": "6715",
+    "page": "1318-1321",
+    "year": 2024
+  },
+  {
+    "key": "Srivastava22CE",
+    "doi": "10.3847/1538-4357/ac5f04",
+    "authors": [
+      "Varun Srivastava",
+      "Derek Davis",
+      "Kevin Kuns",
+      "Philippe Landry",
+      "Stefan Ballmer",
+      "Matthew Evans",
+      "Evan D. Hall",
+      "Jocelyn Read",
+      "B. S. Sathyaprakash"
+    ],
+    "author_count": 9,
+    "title": "Science-driven Tunable Design of Cosmic Explorer Detectors",
+    "journal": "The Astrophysical Journal",
+    "volume": "931",
+    "issue": "1",
+    "page": "22",
+    "year": 2022
+  },
+  {
+    "key": "Branchesi23ET",
+    "doi": "10.1088/1475-7516/2023/07/068",
+    "authors": [
+      "Marica Branchesi",
+      "Michele Maggiore",
+      "David Alonso",
+      "Charles Badger",
+      "Biswajit Banerjee",
+      "Freija Beirnaert",
+      "Enis Belgacem",
+      "Swetha Bhagwat",
+      "Guillaume Boileau",
+      "Ssohrab Borhanian"
+    ],
+    "author_count": 76,
+    "title": "Science with the Einstein Telescope: a comparison of different designs",
+    "journal": "Journal of Cosmology and Astroparticle Physics",
+    "volume": "2023",
+    "issue": "07",
+    "page": "068",
+    "year": 2023
+  }
+]
